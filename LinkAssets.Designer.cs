@@ -37,6 +37,7 @@
             this.ClientSize = new System.Drawing.Size(1184, 761);
             this.Name = "LinkAssets";
             this.Text = "LinkAssets";
+            this.Load += new System.EventHandler(this.LinkAssets_Load);
             this.ResumeLayout(false);
 
         }
