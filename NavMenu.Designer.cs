@@ -80,6 +80,7 @@
             this.btnDashboard.TabIndex = 1;
             this.btnDashboard.Text = "Dashboard";
             this.btnDashboard.UseVisualStyleBackColor = true;
+            this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
             // 
             // button1
             // 
@@ -92,6 +93,7 @@
             this.button1.TabIndex = 2;
             this.button1.Text = "Hardware Assets";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.btnHardwareAssets_Click);
             // 
             // button2
             // 
@@ -104,6 +106,7 @@
             this.button2.TabIndex = 3;
             this.button2.Text = "Software Assets";
             this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.btnSoftwareAssets_Click);
             // 
             // button3
             // 
@@ -116,6 +119,7 @@
             this.button3.TabIndex = 4;
             this.button3.Text = "Link Assets";
             this.button3.UseVisualStyleBackColor = true;
+            this.button3.Click += new System.EventHandler(this.btnLinkAssets_Click);
             // 
             // button4
             // 
@@ -128,6 +132,7 @@
             this.button4.TabIndex = 5;
             this.button4.Text = "Employees";
             this.button4.UseVisualStyleBackColor = true;
+            this.button4.Click += new System.EventHandler(this.btnEmployees_Click);
             // 
             // button5
             // 
@@ -140,6 +145,7 @@
             this.button5.TabIndex = 6;
             this.button5.Text = "Vulnerabilities";
             this.button5.UseVisualStyleBackColor = true;
+            this.button5.Click += new System.EventHandler(this.btnVulnerabilities_Click);
             // 
             // button6
             // 
@@ -152,6 +158,7 @@
             this.button6.TabIndex = 7;
             this.button6.Text = "Logout";
             this.button6.UseVisualStyleBackColor = true;
+            this.button6.Click += new System.EventHandler(this.btnLogout_Click);
             // 
             // NavMenu
             // 

@@ -22,23 +22,23 @@ namespace ScottishGlen_Asset_Tracker
             InitializeComponent();
         }
 
-        public Asset GrabHardwareInfo()
-        {
-            string SystemName = "Connor's-PC";
-            string SystemManufacturer = "Dell Inc.";
-            string SystemModel = "OptiPlex 5070";
-            string SystemType = "Desktop";
-            string IPAddress = "192.168.1.100";
+        //public HardwareAssets GrabHardwareInfo()
+        //{
+        //    string SystemName = "Connor's-PC";
+        //    string SystemManufacturer = "Dell Inc.";
+        //    string SystemModel = "OptiPlex 5070";
+        //    string SystemType = "Desktop";
+        //    string IPAddress = "192.168.1.100";
 
-            return new Asset
-            {
-                systemName = SystemName,
-                manufacturer = SystemManufacturer,
-                model = SystemModel,
-                hardwareType = SystemType,
-                IPAddress = IPAddress
-            };
-        }
+        //    return new HardwareAssets
+        //    {
+        //        systemName = SystemName,
+        //        manufacturer = SystemManufacturer,
+        //        model = SystemModel,
+        //        hardwareType = SystemType,
+        //        IPAddress = IPAddress
+        //    };
+        //}
 
         private void GrabEmployeeList()
         {
@@ -76,11 +76,11 @@ namespace ScottishGlen_Asset_Tracker
 
         private void AddAsset_Load(object sender, EventArgs e)
         {
-            txtSystemName.Text = GrabHardwareInfo().systemName;
-            txtManufacturer.Text = GrabHardwareInfo().manufacturer;
-            txtModel.Text = GrabHardwareInfo().model;
-            txtHardwareType.Text = GrabHardwareInfo().hardwareType;
-            txtIPAddress.Text = GrabHardwareInfo().IPAddress;
+            //txtSystemName.Text = GrabHardwareInfo().systemName;
+            //txtManufacturer.Text = GrabHardwareInfo().manufacturer;
+            //txtModel.Text = GrabHardwareInfo().model;
+            //txtHardwareType.Text = GrabHardwareInfo().hardwareType;
+            //txtIPAddress.Text = GrabHardwareInfo().IPAddress;
             GrabEmployeeList();
         }
 
