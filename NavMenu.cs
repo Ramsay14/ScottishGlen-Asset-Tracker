@@ -17,40 +17,51 @@ namespace ScottishGlen_Asset_Tracker
             InitializeComponent();
         }
 
+        private void OpenForm(Form newForm)
+        {
+            Form currentForm = this.FindForm();
+
+            if (currentForm != null)
+            {
+                currentForm.Hide();
+                newForm.Show();
+            }
+        }
+
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             Dashboard dashboardForm = new Dashboard();
-            dashboardForm.Show();
+            OpenForm(dashboardForm);
         }
 
         private void btnHardwareAssets_Click(object sender, EventArgs e)
         {
             HardwareAssets hardwareAssetsForm = new HardwareAssets();
-            hardwareAssetsForm.Show();
+            OpenForm(hardwareAssetsForm);
         }
 
         private void btnSoftwareAssets_Click(object sender, EventArgs e)
         {
             SoftwareAssets softwareAssetsForm = new SoftwareAssets();
-            softwareAssetsForm.Show();
+            OpenForm(softwareAssetsForm);
         }
 
         private void btnLinkAssets_Click(object sender, EventArgs e)
         {
             LinkAssets linkAssetsForm = new LinkAssets();
-            linkAssetsForm.Show();
+            OpenForm(linkAssetsForm);
         }
 
         private void btnEmployees_Click(object sender, EventArgs e)
         {
             Employees employeesForm = new Employees();
-            employeesForm.Show();
+            OpenForm(employeesForm);
         }
 
         private void btnVulnerabilities_Click(object sender, EventArgs e)
         {
             Vulnerabilities vulnerabilitiesForm = new Vulnerabilities();
-            vulnerabilitiesForm.Show();
+            OpenForm(vulnerabilitiesForm);
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
