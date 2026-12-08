@@ -15,9 +15,9 @@ using System.Linq.Expressions;
 
 namespace ScottishGlen_Asset_Tracker
 {
-    public partial class AddHardwareAsset : Form
+    public partial class HardwareAssets : Form
     {
-        public AddHardwareAsset()
+        public HardwareAssets()
         {
             InitializeComponent();
         }
