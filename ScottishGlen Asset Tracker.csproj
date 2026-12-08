@@ -109,6 +109,9 @@
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Employees.resx">
+      <DependentUpon>Employees.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="HardwareAssets.resx">
       <DependentUpon>HardwareAssets.cs</DependentUpon>
     </EmbeddedResource>
