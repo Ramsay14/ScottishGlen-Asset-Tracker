@@ -58,6 +58,7 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.navMenu1);
             this.Name = "SoftwareAssets";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Software Assets";
             this.ResumeLayout(false);
 

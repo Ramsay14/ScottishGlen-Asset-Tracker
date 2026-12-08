@@ -17,51 +17,45 @@ namespace ScottishGlen_Asset_Tracker
             InitializeComponent();
         }
 
-        private void OpenForm(Form newForm)
+        private void NavigateTo(Form newForm)
         {
             Form currentForm = this.FindForm();
 
-            if (currentForm != null)
-            {
-                currentForm.Hide();
-                newForm.Show();
-            }
+            if (currentForm == null)
+            return;
+
+            currentForm.Hide();
+            newForm.Show();
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {
-            Dashboard dashboardForm = new Dashboard();
-            OpenForm(dashboardForm);
+            NavigateTo(new Dashboard());
         }
 
         private void btnHardwareAssets_Click(object sender, EventArgs e)
         {
-            HardwareAssets hardwareAssetsForm = new HardwareAssets();
-            OpenForm(hardwareAssetsForm);
+            NavigateTo(new HardwareAssets());
         }
 
         private void btnSoftwareAssets_Click(object sender, EventArgs e)
         {
-            SoftwareAssets softwareAssetsForm = new SoftwareAssets();
-            OpenForm(softwareAssetsForm);
+            NavigateTo(new SoftwareAssets());
         }
 
         private void btnLinkAssets_Click(object sender, EventArgs e)
         {
-            LinkAssets linkAssetsForm = new LinkAssets();
-            OpenForm(linkAssetsForm);
+            NavigateTo(new LinkAssets());
         }
 
         private void btnEmployees_Click(object sender, EventArgs e)
         {
-            Employees employeesForm = new Employees();
-            OpenForm(employeesForm);
+            NavigateTo(new Employees());
         }
 
         private void btnVulnerabilities_Click(object sender, EventArgs e)
         {
-            Vulnerabilities vulnerabilitiesForm = new Vulnerabilities();
-            OpenForm(vulnerabilitiesForm);
+            NavigateTo(new Vulnerabilities());
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
