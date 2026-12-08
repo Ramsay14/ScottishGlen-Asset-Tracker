@@ -68,6 +68,12 @@
     <Compile Include="LinkAssets.Designer.cs">
       <DependentUpon>LinkAssets.cs</DependentUpon>
     </Compile>
+    <Compile Include="NavMenu.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="NavMenu.Designer.cs">
+      <DependentUpon>NavMenu.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="AddHardwareAsset.resx">
@@ -75,6 +81,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="LinkAssets.resx">
       <DependentUpon>LinkAssets.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="NavMenu.resx">
+      <DependentUpon>NavMenu.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
