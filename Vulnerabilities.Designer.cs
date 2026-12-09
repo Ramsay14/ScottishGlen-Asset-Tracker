@@ -28,18 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.navMenu1 = new ScottishGlen_Asset_Tracker.NavMenu();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.navMenu1 = new ScottishGlen_Asset_Tracker.NavMenu();
             this.SuspendLayout();
-            // 
-            // navMenu1
-            // 
-            this.navMenu1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.navMenu1.ForeColor = System.Drawing.Color.SlateBlue;
-            this.navMenu1.Location = new System.Drawing.Point(0, 0);
-            this.navMenu1.Name = "navMenu1";
-            this.navMenu1.Size = new System.Drawing.Size(200, 611);
-            this.navMenu1.TabIndex = 0;
             // 
             // panel1
             // 
@@ -48,6 +39,15 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(810, 611);
             this.panel1.TabIndex = 1;
+            // 
+            // navMenu1
+            // 
+            this.navMenu1.Dock = System.Windows.Forms.DockStyle.Left;
+            this.navMenu1.ForeColor = System.Drawing.Color.SlateBlue;
+            this.navMenu1.Location = new System.Drawing.Point(0, 0);
+            this.navMenu1.Name = "navMenu1";
+            this.navMenu1.Size = new System.Drawing.Size(200, 611);
+            this.navMenu1.TabIndex = 2;
             // 
             // Vulnerabilities
             // 
@@ -65,8 +65,7 @@
         }
 
         #endregion
-
-        private NavMenu navMenu1;
         private System.Windows.Forms.Panel panel1;
+        private NavMenu navMenu1;
     }
 }

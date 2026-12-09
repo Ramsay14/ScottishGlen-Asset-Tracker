@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.cmbHardwareAssets = new System.Windows.Forms.ComboBox();
-            this.navMenu1 = new ScottishGlen_Asset_Tracker.NavMenu();
             this.panel1 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.lblHardwareAsset = new System.Windows.Forms.Label();
@@ -38,6 +37,7 @@
             this.dgvAssetsLinked = new System.Windows.Forms.DataGridView();
             this.label2 = new System.Windows.Forms.Label();
             this.btnLinkAssets = new System.Windows.Forms.Button();
+            this.navMenu1 = new ScottishGlen_Asset_Tracker.NavMenu();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAssetsLinked)).BeginInit();
             this.SuspendLayout();
@@ -53,15 +53,6 @@
             this.cmbHardwareAssets.TabIndex = 0;
             this.cmbHardwareAssets.Tag = "";
             // 
-            // navMenu1
-            // 
-            this.navMenu1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.navMenu1.ForeColor = System.Drawing.Color.SlateBlue;
-            this.navMenu1.Location = new System.Drawing.Point(0, 0);
-            this.navMenu1.Name = "navMenu1";
-            this.navMenu1.Size = new System.Drawing.Size(200, 611);
-            this.navMenu1.TabIndex = 1;
-            // 
             // panel1
             // 
             this.panel1.Controls.Add(this.btnLinkAssets);
@@ -72,7 +63,7 @@
             this.panel1.Controls.Add(this.lblHardwareAsset);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.cmbHardwareAssets);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
             this.panel1.Location = new System.Drawing.Point(200, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(810, 611);
@@ -150,13 +141,22 @@
             this.btnLinkAssets.Text = "Link Assets";
             this.btnLinkAssets.UseVisualStyleBackColor = false;
             // 
+            // navMenu1
+            // 
+            this.navMenu1.Dock = System.Windows.Forms.DockStyle.Left;
+            this.navMenu1.ForeColor = System.Drawing.Color.SlateBlue;
+            this.navMenu1.Location = new System.Drawing.Point(0, 0);
+            this.navMenu1.Name = "navMenu1";
+            this.navMenu1.Size = new System.Drawing.Size(200, 611);
+            this.navMenu1.TabIndex = 3;
+            // 
             // LinkAssets
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1010, 611);
-            this.Controls.Add(this.panel1);
             this.Controls.Add(this.navMenu1);
+            this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "LinkAssets";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -171,7 +171,6 @@
         #endregion
 
         private System.Windows.Forms.ComboBox cmbHardwareAssets;
-        private NavMenu navMenu1;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label lblSoftwareAsset;
@@ -180,5 +179,6 @@
         private System.Windows.Forms.DataGridView dgvAssetsLinked;
         private System.Windows.Forms.Button btnLinkAssets;
         private System.Windows.Forms.Label label2;
+        private NavMenu navMenu1;
     }
 }
