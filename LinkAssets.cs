@@ -39,10 +39,10 @@ namespace ScottishGlen_Asset_Tracker
                     connection.Open();
 
                     // SQL query to retrieve hardware assets from the database
-                    const string query =
-                        "SELECT hardwareAssetID, CONCAT (systemName, ' - ', manufacturer, ' ', model) AS Hardware " +
-                        "FROM AssetTrackingDB.HardwareAssets " +
-                        "ORDER BY systemName";
+                    const string query =@"
+                        SELECT hardwareAssetID, CONCAT (systemName, ' - ', manufacturer, ' ', model) AS Hardware
+                        FROM AssetTrackingDB.HardwareAssets
+                        ORDER BY systemName;";
 
                     // SqlDataAdapter fills the DataTable with data from the query
                     using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
@@ -78,18 +78,18 @@ namespace ScottishGlen_Asset_Tracker
                     connection.Open();
 
                     // SQL query to retrieve software assets from the database
-                    const string query =
-                        "SELECT softwareAssetID, CONCAT (OSName, ' ', OSVersion, ' - ', manufacturer) AS Software " +
-                        "FROM AssetTrackingDB.SoftwareAssets " +
-                        "ORDER BY OSName";
+                    const string query = @"
+                        SELECT softwareAssetID, CONCAT (OSName, ' ', OSVersion, ' - ', manufacturer) AS Software
+                        FROM AssetTrackingDB.SoftwareAssets
+                        ORDER BY OSName;";
 
                     // SqlDataAdapter fills the DataTable with data from the query
                     using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
                     {
-                        DataTable hardwareTable = new DataTable();
-                        adapter.Fill(hardwareTable);
+                        DataTable softwareTable = new DataTable();
+                        adapter.Fill(softwareTable);
 
-                        cmbSoftwareAssets.DataSource = hardwareTable;
+                        cmbSoftwareAssets.DataSource = softwareTable;
                         cmbSoftwareAssets.DisplayMember = "Software";
                         cmbSoftwareAssets.ValueMember = "softwareAssetID";
                         cmbSoftwareAssets.SelectedIndex = -1; // No selection by default
@@ -117,12 +117,16 @@ namespace ScottishGlen_Asset_Tracker
                     connection.Open();
 
                     // SQL query to retrieve asset links from the database, joining hardware and software assets
-                    const string query =
-                        "SELECT AssetLinks.linkID AS [Link ID], HardwareAssets.systemName AS [Hardware], HardwareAssets.manufacturer AS [Hardware Manufacturer], HardwareAssets.model AS [Hardware Model], SoftwareAssets.OSName AS [Software], SoftwareAssets.OSVersion AS [OS Version], SoftwareAssets.manufacturer AS [Software Manufacturer], AssetLinks.linkDate AS [Link Date] " +
-                        "FROM AssetTrackingDB.AssetLinks " +
-                        "INNER JOIN AssetTrackingDB.HardwareAssets ON AssetLinks.hardwareAssetID = HardwareAssets.hardwareAssetID" +
-                        "INNER JOIN AssetTrackingDB.SoftwareAssets ON AssetLinks.softwareAssetID = SoftwareAssets.softwareAssetID" +
-                        "ORDER BY AssetLinks.linkDate DESC;";
+                    const string query = @"
+                        SELECT 
+                            AssetLinks.linkID AS [Link ID], HardwareAssets.systemName AS [Hardware], HardwareAssets.manufacturer AS [Hardware Manufacturer], HardwareAssets.model AS [Hardware Model], 
+                            SoftwareAssets.OSName AS [Software], SoftwareAssets.OSVersion AS [OS Version], SoftwareAssets.manufacturer AS [Software Manufacturer], AssetLinks.linkDate AS [Link Date]
+                        FROM AssetTrackingDB.AssetLinks
+                        INNER JOIN AssetTrackingDB.HardwareAssets 
+                            ON AssetLinks.hardwareAssetID = HardwareAssets.hardwareAssetID
+                        INNER JOIN AssetTrackingDB.SoftwareAssets 
+                            ON AssetLinks.softwareAssetID = SoftwareAssets.softwareAssetID
+                        ORDER BY AssetLinks.linkDate DESC;";
 
                     // SqlDataAdapter fills the DataTable with data from the query
                     using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
@@ -144,6 +148,12 @@ namespace ScottishGlen_Asset_Tracker
         private void SaveAssetLink()
         {
             // Check that a hardware and software asset has been selected, if not, show an error message and return
+            if (cmbHardwareAssets.SelectedIndex == -1 && cmbSoftwareAssets.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select both hardware and software assets.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if (cmbHardwareAssets.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select a hardware asset.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -153,12 +163,6 @@ namespace ScottishGlen_Asset_Tracker
             if (cmbSoftwareAssets.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select a software asset.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (cmbHardwareAssets.SelectedIndex == -1 || cmbSoftwareAssets.SelectedIndex == -1)
-            {
-                MessageBox.Show("Please select both hardware and software assets.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -177,9 +181,9 @@ namespace ScottishGlen_Asset_Tracker
                     connection.Open();
 
                     // SQL query to insert a new asset link into the database
-                    const string query =
-                        "INSERT INTO AssetTrackingDB.AssetLinks (hardwareAssetID, softwareAssetID) " +
-                        "VALUES (@hardwareAssetID, @softwareAssetID);"; 
+                    const string query = @"
+                        INSERT INTO AssetTrackingDB.AssetLinks (hardwareAssetID, softwareAssetID)
+                        VALUES (@hardwareAssetID, @softwareAssetID);"; 
 
                     using (SqlCommand cmd = new SqlCommand(query, connection))
                     {

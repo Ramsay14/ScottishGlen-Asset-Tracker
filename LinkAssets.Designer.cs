@@ -187,6 +187,7 @@
             this.Name = "LinkAssets";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Link Assets";
+            this.Load += new System.EventHandler(this.LinkAssets_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAssetsLinked)).EndInit();
