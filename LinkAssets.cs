@@ -138,5 +138,72 @@ namespace ScottishGlen_Asset_Tracker
                 MessageBox.Show("Error loading asset links from the database: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+
+        // Method to save the selected assets that should been linked to the database
+        private void SaveAssetLink()
+        {
+            // Check that a hardware and software asset has been selected, if not, show an error message and return
+            if (cmbHardwareAssets.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a hardware asset.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (cmbSoftwareAssets.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a software asset.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (cmbHardwareAssets.SelectedIndex == -1 || cmbSoftwareAssets.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select both hardware and software assets.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                // Get the hardware and software asset IDs that have been selected from the combo boxes
+                int hardwareID = Convert.ToInt32(cmbHardwareAssets.SelectedValue);
+                int softwareID = Convert.ToInt32(cmbSoftwareAssets.SelectedValue);
+
+                // Connection string to connect to the SQL Server database
+                const string connectionString =
+                    "Data Source=tolmount.abertay.ac.uk;Initial Catalog=mssql2507934;Persist Security Info=True;User ID=mssql2507934;Password=6ehwx7VQMW;Encrypt=False;Connect Timeout=10";
+
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    // SQL query to insert a new asset link into the database
+                    const string query =
+                        "INSERT INTO AssetTrackingDB.AssetLinks (hardwareAssetID, softwareAssetID) " +
+                        "VALUES (@hardwareAssetID, @softwareAssetID);"; 
+
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
+                    {
+                        // Parameters were added to the SQL command to prevent SQL injection
+                        cmd.Parameters.AddWithValue("@hardwareAssetID", hardwareID);
+                        cmd.Parameters.AddWithValue("@softwareAssetID", softwareID);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                MessageBox.Show("Hardware and software assets linked successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadAssetLinks(); // Refresh the list to show the new link
+
+                cmbHardwareAssets.SelectedIndex = -1; // Reset the hardware asset selection
+                cmbSoftwareAssets.SelectedIndex = -1; // Reset the software asset selection
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Error saving asset link to the database: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnLinkAssets_Click(object sender, EventArgs e)
+        {
+            SaveAssetLink();
+        }
     }
 }

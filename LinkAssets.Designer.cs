@@ -98,6 +98,7 @@
             this.btnLinkAssets.TabIndex = 7;
             this.btnLinkAssets.Text = "Link Assets";
             this.btnLinkAssets.UseVisualStyleBackColor = false;
+            this.btnLinkAssets.Click += new System.EventHandler(this.btnLinkAssets_Click);
             // 
             // label2
             // 
