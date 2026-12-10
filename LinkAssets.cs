@@ -201,9 +201,19 @@ namespace ScottishGlen_Asset_Tracker
             }
         }
 
+        // Event handler for the "Link Assets" button click event. Calls the SaveAssetLink method to save the selected assets to the database
         private void btnLinkAssets_Click(object sender, EventArgs e)
         {
             SaveAssetLink();
+        }
+
+
+        // Event handler for the "Refresh" button click event. Calls the load methods to refresh the data displayed
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            LoadHardwareAssets();
+            LoadSoftwareAssets();
+            LoadAssetLinks();
         }
     }
 }
