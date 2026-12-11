@@ -86,10 +86,7 @@ namespace ScottishGlen_Asset_Tracker
             catch (SqlException ex)
             {
                 MessageBox.Show("The selected asset could not be found: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                this.Hide();
-
-            HardwareAssets hardwareAssets = new HardwareAssets();
-            hardwareAssets.Show();
+                this.Close();
             }
         }
 
@@ -134,6 +131,74 @@ namespace ScottishGlen_Asset_Tracker
         }
 
 
+        // Event handler for the Save button click event
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            // Checks if all required fields are filled
+            if (string.IsNullOrWhiteSpace(txtSystemName.Text) || string.IsNullOrWhiteSpace(txtManufacturer.Text) || string.IsNullOrWhiteSpace(txtModel.Text)
+                || string.IsNullOrWhiteSpace(txtHardwareType.Text) || string.IsNullOrWhiteSpace(txtIPAddress.Text) || string.IsNullOrWhiteSpace(txtPurchaseDate.Text))
+            {
+                MessageBox.Show("Please fill in all required fields.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                // Connection string to connect to the SQL Server database
+                const string connectionString =
+                    "Data Source=tolmount.abertay.ac.uk;Initial Catalog=mssql2507934;Persist Security Info=True;User ID=mssql2507934;Password=6ehwx7VQMW;Encrypt=False;Connect Timeout=10";
+
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    // SQL query to update the hardware asset details in the database
+                    const string query = @"
+                        UPDATE AssetTrackingDB.HardwareAssets
+                        SET 
+                            systemName = @systemName,
+                            manufacturer = @manufacturer,
+                            model = @model,
+                            hardwareType = @hardwareType,
+                            IPAddress = @IPAddress,
+                            purchaseDate = @purchaseDate,
+                            notes = @notes,
+                            employeeID = @employeeID
+                        WHERE hardwareAssetID = @hardwareAssetID; ";
+
+                    // Executes the query with parameters and trim to prevent SQL injection
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
+                    {
+                        cmd.Parameters.AddWithValue("@systemName", txtSystemName.Text.Trim());
+                        cmd.Parameters.AddWithValue("@manufacturer", txtManufacturer.Text.Trim());
+                        cmd.Parameters.AddWithValue("@model", txtModel.Text.Trim());
+                        cmd.Parameters.AddWithValue("@hardwareType", txtHardwareType.Text.Trim());
+                        cmd.Parameters.AddWithValue("@IPAddress", txtIPAddress.Text.Trim());
+                        cmd.Parameters.AddWithValue("@purchaseDate", txtPurchaseDate.Text.Trim());
+                        cmd.Parameters.AddWithValue("@notes", string.IsNullOrWhiteSpace(txtAdditionalNotes.Text) ? (object)DBNull.Value : txtAdditionalNotes.Text.Trim()); // Allows null values for notes
+                        cmd.Parameters.AddWithValue("@employeeID", cmbEmployee.SelectedValue);
+                        cmd.Parameters.AddWithValue("@hardwareAssetID", hardwareAssetID);
+
+                        int rowsAffected = cmd.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                        {
+                            MessageBox.Show("Hardware asset edited successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            this.Close();
+                        } 
+                        else
+                        {
+                            MessageBox.Show("No changes were made to the hardware asset.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Could not retrieve employees from the database: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
 
         // Event handler for the Cancel button click event
         private void btnCancel_Click(object sender, EventArgs e)
@@ -149,6 +214,6 @@ namespace ScottishGlen_Asset_Tracker
             // Opens the HardwareAssets form
             //HardwareAssets hardwareAssets = new HardwareAssets();
             //hardwareAssets.Show();
-        }
+        } 
     }
 }

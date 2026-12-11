@@ -80,27 +80,27 @@
             this.lblSystemName.AutoSize = true;
             this.lblSystemName.Location = new System.Drawing.Point(349, 143);
             this.lblSystemName.Name = "lblSystemName";
-            this.lblSystemName.Size = new System.Drawing.Size(74, 13);
+            this.lblSystemName.Size = new System.Drawing.Size(82, 13);
             this.lblSystemName.TabIndex = 20;
-            this.lblSystemName.Text = "System Name";
+            this.lblSystemName.Text = "System Name *";
             // 
             // lblManufacturer
             // 
             this.lblManufacturer.AutoSize = true;
             this.lblManufacturer.Location = new System.Drawing.Point(349, 209);
             this.lblManufacturer.Name = "lblManufacturer";
-            this.lblManufacturer.Size = new System.Drawing.Size(77, 13);
+            this.lblManufacturer.Size = new System.Drawing.Size(85, 13);
             this.lblManufacturer.TabIndex = 21;
-            this.lblManufacturer.Text = "Manufacturer";
+            this.lblManufacturer.Text = "Manufacturer *";
             // 
             // lblModel
             // 
             this.lblModel.AutoSize = true;
             this.lblModel.Location = new System.Drawing.Point(349, 270);
             this.lblModel.Name = "lblModel";
-            this.lblModel.Size = new System.Drawing.Size(40, 13);
+            this.lblModel.Size = new System.Drawing.Size(48, 13);
             this.lblModel.TabIndex = 22;
-            this.lblModel.Text = "Model";
+            this.lblModel.Text = "Model *";
             // 
             // txtHardwareType
             // 
@@ -114,9 +114,9 @@
             this.lblHardwareType.AutoSize = true;
             this.lblHardwareType.Location = new System.Drawing.Point(349, 332);
             this.lblHardwareType.Name = "lblHardwareType";
-            this.lblHardwareType.Size = new System.Drawing.Size(82, 13);
+            this.lblHardwareType.Size = new System.Drawing.Size(90, 13);
             this.lblHardwareType.TabIndex = 23;
-            this.lblHardwareType.Text = "Hardware Type";
+            this.lblHardwareType.Text = "Hardware Type *";
             // 
             // txtModel
             // 
@@ -179,6 +179,7 @@
             this.btnSave.TabIndex = 36;
             this.btnSave.Text = "Save Changes";
             this.btnSave.UseVisualStyleBackColor = false;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnCancel
             // 
@@ -214,18 +215,18 @@
             this.lblIPAddress.AutoSize = true;
             this.lblIPAddress.Location = new System.Drawing.Point(352, 395);
             this.lblIPAddress.Name = "lblIPAddress";
-            this.lblIPAddress.Size = new System.Drawing.Size(60, 13);
+            this.lblIPAddress.Size = new System.Drawing.Size(68, 13);
             this.lblIPAddress.TabIndex = 38;
-            this.lblIPAddress.Text = "IP Address";
+            this.lblIPAddress.Text = "IP Address *";
             // 
             // lblPurchaseDate
             // 
             this.lblPurchaseDate.AutoSize = true;
             this.lblPurchaseDate.Location = new System.Drawing.Point(352, 465);
             this.lblPurchaseDate.Name = "lblPurchaseDate";
-            this.lblPurchaseDate.Size = new System.Drawing.Size(153, 13);
+            this.lblPurchaseDate.Size = new System.Drawing.Size(161, 13);
             this.lblPurchaseDate.TabIndex = 39;
-            this.lblPurchaseDate.Text = "Purchase Date (DD/MM/YYYY)";
+            this.lblPurchaseDate.Text = "Purchase Date (DD/MM/YYYY) *";
             // 
             // EditHardwareAsset
             // 
