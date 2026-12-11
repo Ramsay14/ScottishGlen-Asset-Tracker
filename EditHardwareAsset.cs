@@ -16,13 +16,19 @@ namespace ScottishGlen_Asset_Tracker
         public EditHardwareAsset(int assetID)
         {
             InitializeComponent();
-            // 
             hardwareAssetID = assetID;
         }
 
         // Variable to store asset ID being edited
         private int hardwareAssetID;
 
+
+        // Event handler for the form load event
+        private void EditHardwareAsset_Load(object sender, EventArgs e)
+        {
+            LoadEmployees();
+            LoadHardwareAsset();
+        }
 
         // Method to load the hardware asset details into the form fields
         private void LoadHardwareAsset()
@@ -78,6 +84,47 @@ namespace ScottishGlen_Asset_Tracker
                 MessageBox.Show("The selected asset could not be found: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+
+        // Method to load the list of employees
+        private void LoadEmployees()
+        {
+            try
+            {
+                // Connection string to connect to the SQL Server database
+                const string connectionString =
+                    "Data Source=tolmount.abertay.ac.uk;Initial Catalog=mssql2507934;Persist Security Info=True;User ID=mssql2507934;Password=6ehwx7VQMW;Encrypt=False;Connect Timeout=10";
+
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    // SQL query to grab employees names and ID
+                    const string query = @"
+                        SELECT
+                            employeeID,
+                            firstName + ' ' + lastName AS fullName  
+                        FROM AssetTrackingDB.Employees
+                        ORDER BY lastName;";
+
+                    // Fills the ComboBox with the employees data
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
+                    {
+                        DataTable Employees = new DataTable();
+                        adapter.Fill(Employees);
+
+                        cmbEmployee.DisplayMember = "fullName";
+                        cmbEmployee.ValueMember = "employeeID";
+                        cmbEmployee.DataSource = Employees;
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Could not retrieve employees from the database: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
 
 
         // Event handler for the Cancel button click event
