@@ -144,7 +144,7 @@ namespace ScottishGlen_Asset_Tracker
                     connection.Open();
 
                     const string query =
-                        "INSERT INTO AssetTrackingDB.Assets (systemName, manufacturer, model, hardwareType, IPAddress, purchaseDate, notes, employeeID) " +
+                        "INSERT INTO AssetTrackingDB.HardwareAssets (systemName, manufacturer, model, hardwareType, IPAddress, purchaseDate, notes, employeeID) " +
                         "VALUES (@SystemName, @Manufacturer, @Model, @HardwareType, @IPAddress, @PurchaseDate, @AdditionalNotes, @EmployeeID)";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
