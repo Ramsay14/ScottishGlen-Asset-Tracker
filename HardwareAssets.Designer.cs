@@ -55,7 +55,7 @@
             // cmbEmployee
             // 
             this.cmbEmployee.FormattingEnabled = true;
-            this.cmbEmployee.Location = new System.Drawing.Point(480, 209);
+            this.cmbEmployee.Location = new System.Drawing.Point(303, 235);
             this.cmbEmployee.Name = "cmbEmployee";
             this.cmbEmployee.Size = new System.Drawing.Size(159, 21);
             this.cmbEmployee.TabIndex = 0;
@@ -64,7 +64,7 @@
             // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 14.25F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.Location = new System.Drawing.Point(556, 21);
+            this.lblTitle.Location = new System.Drawing.Point(284, 26);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(201, 25);
             this.lblTitle.TabIndex = 1;
@@ -73,7 +73,7 @@
             // lblSystemName
             // 
             this.lblSystemName.AutoSize = true;
-            this.lblSystemName.Location = new System.Drawing.Point(252, 66);
+            this.lblSystemName.Location = new System.Drawing.Point(75, 92);
             this.lblSystemName.Name = "lblSystemName";
             this.lblSystemName.Size = new System.Drawing.Size(74, 13);
             this.lblSystemName.TabIndex = 2;
@@ -82,7 +82,7 @@
             // lblManufacturer
             // 
             this.lblManufacturer.AutoSize = true;
-            this.lblManufacturer.Location = new System.Drawing.Point(252, 132);
+            this.lblManufacturer.Location = new System.Drawing.Point(75, 158);
             this.lblManufacturer.Name = "lblManufacturer";
             this.lblManufacturer.Size = new System.Drawing.Size(77, 13);
             this.lblManufacturer.TabIndex = 3;
@@ -91,7 +91,7 @@
             // lblModel
             // 
             this.lblModel.AutoSize = true;
-            this.lblModel.Location = new System.Drawing.Point(252, 193);
+            this.lblModel.Location = new System.Drawing.Point(75, 219);
             this.lblModel.Name = "lblModel";
             this.lblModel.Size = new System.Drawing.Size(40, 13);
             this.lblModel.TabIndex = 4;
@@ -100,7 +100,7 @@
             // lblHardwareType
             // 
             this.lblHardwareType.AutoSize = true;
-            this.lblHardwareType.Location = new System.Drawing.Point(252, 255);
+            this.lblHardwareType.Location = new System.Drawing.Point(75, 281);
             this.lblHardwareType.Name = "lblHardwareType";
             this.lblHardwareType.Size = new System.Drawing.Size(82, 13);
             this.lblHardwareType.TabIndex = 5;
@@ -109,7 +109,7 @@
             // lblIPAddress
             // 
             this.lblIPAddress.AutoSize = true;
-            this.lblIPAddress.Location = new System.Drawing.Point(252, 318);
+            this.lblIPAddress.Location = new System.Drawing.Point(75, 344);
             this.lblIPAddress.Name = "lblIPAddress";
             this.lblIPAddress.Size = new System.Drawing.Size(60, 13);
             this.lblIPAddress.TabIndex = 6;
@@ -118,7 +118,7 @@
             // lblPurchaseDate
             // 
             this.lblPurchaseDate.AutoSize = true;
-            this.lblPurchaseDate.Location = new System.Drawing.Point(252, 388);
+            this.lblPurchaseDate.Location = new System.Drawing.Point(75, 414);
             this.lblPurchaseDate.Name = "lblPurchaseDate";
             this.lblPurchaseDate.Size = new System.Drawing.Size(153, 13);
             this.lblPurchaseDate.TabIndex = 7;
@@ -127,7 +127,7 @@
             // lblAdditionalNotes
             // 
             this.lblAdditionalNotes.AutoSize = true;
-            this.lblAdditionalNotes.Location = new System.Drawing.Point(481, 66);
+            this.lblAdditionalNotes.Location = new System.Drawing.Point(304, 92);
             this.lblAdditionalNotes.Name = "lblAdditionalNotes";
             this.lblAdditionalNotes.Size = new System.Drawing.Size(94, 13);
             this.lblAdditionalNotes.TabIndex = 8;
@@ -136,7 +136,7 @@
             // lblEmployee
             // 
             this.lblEmployee.AutoSize = true;
-            this.lblEmployee.Location = new System.Drawing.Point(481, 193);
+            this.lblEmployee.Location = new System.Drawing.Point(304, 219);
             this.lblEmployee.Name = "lblEmployee";
             this.lblEmployee.Size = new System.Drawing.Size(92, 13);
             this.lblEmployee.TabIndex = 9;
@@ -144,7 +144,7 @@
             // 
             // txtSystemName
             // 
-            this.txtSystemName.Location = new System.Drawing.Point(252, 82);
+            this.txtSystemName.Location = new System.Drawing.Point(75, 108);
             this.txtSystemName.Name = "txtSystemName";
             this.txtSystemName.ReadOnly = true;
             this.txtSystemName.Size = new System.Drawing.Size(159, 22);
@@ -152,7 +152,7 @@
             // 
             // txtManufacturer
             // 
-            this.txtManufacturer.Location = new System.Drawing.Point(252, 148);
+            this.txtManufacturer.Location = new System.Drawing.Point(75, 174);
             this.txtManufacturer.Name = "txtManufacturer";
             this.txtManufacturer.ReadOnly = true;
             this.txtManufacturer.Size = new System.Drawing.Size(159, 22);
@@ -160,7 +160,7 @@
             // 
             // txtModel
             // 
-            this.txtModel.Location = new System.Drawing.Point(252, 209);
+            this.txtModel.Location = new System.Drawing.Point(75, 235);
             this.txtModel.Name = "txtModel";
             this.txtModel.ReadOnly = true;
             this.txtModel.Size = new System.Drawing.Size(159, 22);
@@ -168,7 +168,7 @@
             // 
             // txtHardwareType
             // 
-            this.txtHardwareType.Location = new System.Drawing.Point(252, 273);
+            this.txtHardwareType.Location = new System.Drawing.Point(75, 299);
             this.txtHardwareType.Name = "txtHardwareType";
             this.txtHardwareType.ReadOnly = true;
             this.txtHardwareType.Size = new System.Drawing.Size(159, 22);
@@ -176,7 +176,7 @@
             // 
             // txtIPAddress
             // 
-            this.txtIPAddress.Location = new System.Drawing.Point(252, 334);
+            this.txtIPAddress.Location = new System.Drawing.Point(75, 360);
             this.txtIPAddress.Name = "txtIPAddress";
             this.txtIPAddress.ReadOnly = true;
             this.txtIPAddress.Size = new System.Drawing.Size(159, 22);
@@ -184,14 +184,14 @@
             // 
             // txtPurchaseDate
             // 
-            this.txtPurchaseDate.Location = new System.Drawing.Point(252, 404);
+            this.txtPurchaseDate.Location = new System.Drawing.Point(75, 430);
             this.txtPurchaseDate.Name = "txtPurchaseDate";
             this.txtPurchaseDate.Size = new System.Drawing.Size(159, 22);
             this.txtPurchaseDate.TabIndex = 15;
             // 
             // txtAdditionalNotes
             // 
-            this.txtAdditionalNotes.Location = new System.Drawing.Point(480, 82);
+            this.txtAdditionalNotes.Location = new System.Drawing.Point(303, 108);
             this.txtAdditionalNotes.Multiline = true;
             this.txtAdditionalNotes.Name = "txtAdditionalNotes";
             this.txtAdditionalNotes.Size = new System.Drawing.Size(159, 86);
@@ -199,7 +199,7 @@
             // 
             // btnAdd
             // 
-            this.btnAdd.Location = new System.Drawing.Point(480, 270);
+            this.btnAdd.Location = new System.Drawing.Point(303, 296);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(75, 23);
             this.btnAdd.TabIndex = 17;
@@ -209,7 +209,7 @@
             // 
             // btnCancel
             // 
-            this.btnCancel.Location = new System.Drawing.Point(564, 270);
+            this.btnCancel.Location = new System.Drawing.Point(387, 296);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(75, 23);
             this.btnCancel.TabIndex = 18;

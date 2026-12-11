@@ -22,23 +22,62 @@ namespace ScottishGlen_Asset_Tracker
             InitializeComponent();
         }
 
-        //public HardwareAssets GrabHardwareInfo()
-        //{
-        //    string SystemName = "Connor's-PC";
-        //    string SystemManufacturer = "Dell Inc.";
-        //    string SystemModel = "OptiPlex 5070";
-        //    string SystemType = "Desktop";
-        //    string IPAddress = "192.168.1.100";
+        public string systemName { get; set; }
+        public string manufacturer { get; set; }
+        public string model { get; set; }
+        public string hardwareType { get; set; }
+        public string IPAddress { get; set; }
 
-        //    return new HardwareAssets
-        //    {
-        //        systemName = SystemName,
-        //        manufacturer = SystemManufacturer,
-        //        model = SystemModel,
-        //        hardwareType = SystemType,
-        //        IPAddress = IPAddress
-        //    };
-        //}
+        public HardwareAssets GrabHardwareInfo()
+        {
+            HardwareAssets hardwareInfo = new HardwareAssets();
+
+            try
+            {
+                // Uses WMI to get system information
+                using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(
+                    "SELECT Name, Manufacturer, Model, SystemType " +
+                    "FROM Win32_ComputerSystem"))
+                {
+                    foreach (ManagementObject system in searcher.Get())
+                    {
+                        // Assigns the system information retrieved to the hardwareInfo object
+                        hardwareInfo.systemName = system["Name"]?.ToString();
+                        hardwareInfo.manufacturer = system["Manufacturer"]?.ToString();
+                        hardwareInfo.model = system["Model"]?.ToString();
+                        hardwareInfo.hardwareType = system["SystemType"]?.ToString();
+                    }
+                }
+
+                // Gets the IP address of the system
+                foreach (NetworkInterface adapter in NetworkInterface.GetAllNetworkInterfaces())
+                {
+                    if (adapter.OperationalStatus == OperationalStatus.Up)
+                    {
+                        foreach (UnicastIPAddressInformation ip in adapter.GetIPProperties().UnicastAddresses)
+                        {
+                            if (ip.Address.AddressFamily == AddressFamily.InterNetwork)
+                            {
+                                hardwareInfo.IPAddress = ip.Address.ToString();
+                                break;
+                            }
+                        }
+
+                        if (!string.IsNullOrEmpty(hardwareInfo.IPAddress))
+                        {
+                            break;
+                        }
+                    }
+                }
+            }
+
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not retrieve hardware information: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            return hardwareInfo;
+        }
 
         private void GrabEmployeeList()
         {
@@ -76,11 +115,14 @@ namespace ScottishGlen_Asset_Tracker
 
         private void AddAsset_Load(object sender, EventArgs e)
         {
-            //txtSystemName.Text = GrabHardwareInfo().systemName;
-            //txtManufacturer.Text = GrabHardwareInfo().manufacturer;
-            //txtModel.Text = GrabHardwareInfo().model;
-            //txtHardwareType.Text = GrabHardwareInfo().hardwareType;
-            //txtIPAddress.Text = GrabHardwareInfo().IPAddress;
+            HardwareAssets systemInfo = GrabHardwareInfo();
+
+            txtSystemName.Text = systemInfo.systemName;
+            txtManufacturer.Text = systemInfo.manufacturer;
+            txtModel.Text = systemInfo.model;
+            txtHardwareType.Text = systemInfo.hardwareType;
+            txtIPAddress.Text = systemInfo.IPAddress;
+
             GrabEmployeeList();
         }
 
