@@ -126,6 +126,7 @@
             this.btnEditAsset.TabIndex = 10;
             this.btnEditAsset.Text = "Edit Asset";
             this.btnEditAsset.UseVisualStyleBackColor = false;
+            this.btnEditAsset.Click += new System.EventHandler(this.btnEdit_Click);
             // 
             // btnDeleteAsset
             // 

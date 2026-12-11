@@ -47,7 +47,7 @@ namespace ScottishGlen_Asset_Tracker
                     const string query = @" 
                         
                         SELECT 
-                            Assets.hardwareAssetID,
+                            hardwareAssetID,
                             systemName,
                             manufacturer,
                             model,
@@ -67,14 +67,18 @@ namespace ScottishGlen_Asset_Tracker
                         // Execute the query and read the data
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
-                            txtSystemName.Text = reader["systemName"].ToString();
-                            txtManufacturer.Text = reader["manufacturer"].ToString();
-                            txtModel.Text = reader["model"].ToString();
-                            txtHardwareType.Text = reader["hardwareType"].ToString();
-                            txtIPAddress.Text = reader["IPAddress"].ToString();
-                            txtPurchaseDate.Text = reader["purchaseDate"].ToString();
-                            txtAdditionalNotes.Text = reader["notes"].ToString();
-                            cmbEmployee.SelectedValue = Convert.ToInt32(reader["employeeID"]);                           
+                            if (reader.Read())
+                            {
+                                // Populate the form fields with the asset details
+                                txtSystemName.Text = reader["systemName"].ToString();
+                                txtManufacturer.Text = reader["manufacturer"].ToString();
+                                txtModel.Text = reader["model"].ToString();
+                                txtHardwareType.Text = reader["hardwareType"].ToString();
+                                txtIPAddress.Text = reader["IPAddress"].ToString();
+                                txtPurchaseDate.Text = reader["purchaseDate"].ToString();
+                                txtAdditionalNotes.Text = reader["notes"].ToString();
+                                cmbEmployee.SelectedValue = Convert.ToInt32(reader["employeeID"]);
+                            }                        
                         }
                     }
                 }
@@ -82,6 +86,10 @@ namespace ScottishGlen_Asset_Tracker
             catch (SqlException ex)
             {
                 MessageBox.Show("The selected asset could not be found: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Hide();
+
+            HardwareAssets hardwareAssets = new HardwareAssets();
+            hardwareAssets.Show();
             }
         }
 
@@ -136,11 +144,11 @@ namespace ScottishGlen_Asset_Tracker
             cmbEmployee.SelectedIndex = -1;
 
             MessageBox.Show("Asset edit cancelled.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            this.Hide();
+            this.Close();
 
             // Opens the HardwareAssets form
-            HardwareAssets hardwareAssets = new HardwareAssets();
-            hardwareAssets.Show();
+            //HardwareAssets hardwareAssets = new HardwareAssets();
+            //hardwareAssets.Show();
         }
     }
 }
