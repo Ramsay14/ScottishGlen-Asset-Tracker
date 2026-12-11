@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -15,13 +16,74 @@ namespace ScottishGlen_Asset_Tracker
         public EditHardwareAsset(int assetID)
         {
             InitializeComponent();
+            // 
+            hardwareAssetID = assetID;
+        }
+
+        // Variable to store asset ID being edited
+        private int hardwareAssetID;
+
+
+        // Method to load the hardware asset details into the form fields
+        private void LoadHardwareAsset()
+        {
+            try
+            {
+                // Connection string to connect to the SQL Server database
+                const string connectionString =
+                    "Data Source=tolmount.abertay.ac.uk;Initial Catalog=mssql2507934;Persist Security Info=True;User ID=mssql2507934;Password=6ehwx7VQMW;Encrypt=False;Connect Timeout=10";
+
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    // SQL query to grab assets details and employee assigned to the selected asset
+                    const string query = @" 
+                        
+                        SELECT 
+                            Assets.hardwareAssetID,
+                            systemName,
+                            manufacturer,
+                            model,
+                            hardwareType,
+                            IPAddress,
+                            purchaseDate,
+                            notes,
+                            employeeID
+                        FROM AssetTrackingDB.HardwareAssets
+                        WHERE hardwareAssetID = @hardwareAssetID;";
+
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
+                    {
+                        // Add parameter to prevent SQL injection
+                        cmd.Parameters.AddWithValue("@hardwareAssetID", hardwareAssetID);
+
+                        // Execute the query and read the data
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            txtSystemName.Text = reader["systemName"].ToString();
+                            txtManufacturer.Text = reader["manufacturer"].ToString();
+                            txtModel.Text = reader["model"].ToString();
+                            txtHardwareType.Text = reader["hardwareType"].ToString();
+                            txtIPAddress.Text = reader["IPAddress"].ToString();
+                            txtPurchaseDate.Text = reader["purchaseDate"].ToString();
+                            txtAdditionalNotes.Text = reader["notes"].ToString();
+                            cmbEmployee.SelectedValue = Convert.ToInt32(reader["employeeID"]);                           
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("The selected asset could not be found: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
 
-
-
+        // Event handler for the Cancel button click event
         private void btnCancel_Click(object sender, EventArgs e)
         {
+            // Clears all input fields
             txtPurchaseDate.Text = string.Empty;
             txtAdditionalNotes.Text = string.Empty;
             cmbEmployee.SelectedIndex = -1;
@@ -29,6 +91,7 @@ namespace ScottishGlen_Asset_Tracker
             MessageBox.Show("Asset edit cancelled.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
             this.Hide();
 
+            // Opens the HardwareAssets form
             HardwareAssets hardwareAssets = new HardwareAssets();
             hardwareAssets.Show();
         }

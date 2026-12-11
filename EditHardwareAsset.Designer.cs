@@ -32,20 +32,22 @@
             this.txtAdditionalNotes = new System.Windows.Forms.TextBox();
             this.cmbEmployee = new System.Windows.Forms.ComboBox();
             this.lblSystemName = new System.Windows.Forms.Label();
-            this.txtPurchaseDate = new System.Windows.Forms.TextBox();
             this.lblManufacturer = new System.Windows.Forms.Label();
             this.lblModel = new System.Windows.Forms.Label();
             this.txtHardwareType = new System.Windows.Forms.TextBox();
             this.lblHardwareType = new System.Windows.Forms.Label();
             this.txtModel = new System.Windows.Forms.TextBox();
             this.txtManufacturer = new System.Windows.Forms.TextBox();
-            this.lblPurchaseDate = new System.Windows.Forms.Label();
             this.txtSystemName = new System.Windows.Forms.TextBox();
             this.lblAdditionalNotes = new System.Windows.Forms.Label();
             this.lblEmployee = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
+            this.txtPurchaseDate = new System.Windows.Forms.TextBox();
+            this.txtIPAddress = new System.Windows.Forms.TextBox();
+            this.lblIPAddress = new System.Windows.Forms.Label();
+            this.lblPurchaseDate = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // navMenu1
@@ -81,13 +83,6 @@
             this.lblSystemName.Size = new System.Drawing.Size(74, 13);
             this.lblSystemName.TabIndex = 20;
             this.lblSystemName.Text = "System Name";
-            // 
-            // txtPurchaseDate
-            // 
-            this.txtPurchaseDate.Location = new System.Drawing.Point(349, 411);
-            this.txtPurchaseDate.Name = "txtPurchaseDate";
-            this.txtPurchaseDate.Size = new System.Drawing.Size(159, 22);
-            this.txtPurchaseDate.TabIndex = 31;
             // 
             // lblManufacturer
             // 
@@ -136,15 +131,6 @@
             this.txtManufacturer.Name = "txtManufacturer";
             this.txtManufacturer.Size = new System.Drawing.Size(159, 22);
             this.txtManufacturer.TabIndex = 28;
-            // 
-            // lblPurchaseDate
-            // 
-            this.lblPurchaseDate.AutoSize = true;
-            this.lblPurchaseDate.Location = new System.Drawing.Point(349, 395);
-            this.lblPurchaseDate.Name = "lblPurchaseDate";
-            this.lblPurchaseDate.Size = new System.Drawing.Size(153, 13);
-            this.lblPurchaseDate.TabIndex = 24;
-            this.lblPurchaseDate.Text = "Purchase Date (DD/MM/YYYY)";
             // 
             // txtSystemName
             // 
@@ -208,25 +194,60 @@
             this.btnCancel.UseVisualStyleBackColor = false;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
+            // txtPurchaseDate
+            // 
+            this.txtPurchaseDate.Location = new System.Drawing.Point(352, 481);
+            this.txtPurchaseDate.Name = "txtPurchaseDate";
+            this.txtPurchaseDate.Size = new System.Drawing.Size(159, 22);
+            this.txtPurchaseDate.TabIndex = 41;
+            // 
+            // txtIPAddress
+            // 
+            this.txtIPAddress.Location = new System.Drawing.Point(352, 411);
+            this.txtIPAddress.Name = "txtIPAddress";
+            this.txtIPAddress.ReadOnly = true;
+            this.txtIPAddress.Size = new System.Drawing.Size(159, 22);
+            this.txtIPAddress.TabIndex = 40;
+            // 
+            // lblIPAddress
+            // 
+            this.lblIPAddress.AutoSize = true;
+            this.lblIPAddress.Location = new System.Drawing.Point(352, 395);
+            this.lblIPAddress.Name = "lblIPAddress";
+            this.lblIPAddress.Size = new System.Drawing.Size(60, 13);
+            this.lblIPAddress.TabIndex = 38;
+            this.lblIPAddress.Text = "IP Address";
+            // 
+            // lblPurchaseDate
+            // 
+            this.lblPurchaseDate.AutoSize = true;
+            this.lblPurchaseDate.Location = new System.Drawing.Point(352, 465);
+            this.lblPurchaseDate.Name = "lblPurchaseDate";
+            this.lblPurchaseDate.Size = new System.Drawing.Size(153, 13);
+            this.lblPurchaseDate.TabIndex = 39;
+            this.lblPurchaseDate.Text = "Purchase Date (DD/MM/YYYY)";
+            // 
             // EditHardwareAsset
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1084, 646);
+            this.Controls.Add(this.txtPurchaseDate);
+            this.Controls.Add(this.txtIPAddress);
+            this.Controls.Add(this.lblIPAddress);
+            this.Controls.Add(this.lblPurchaseDate);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.txtAdditionalNotes);
             this.Controls.Add(this.cmbEmployee);
             this.Controls.Add(this.lblSystemName);
-            this.Controls.Add(this.txtPurchaseDate);
             this.Controls.Add(this.lblManufacturer);
             this.Controls.Add(this.lblModel);
             this.Controls.Add(this.txtHardwareType);
             this.Controls.Add(this.lblHardwareType);
             this.Controls.Add(this.txtModel);
             this.Controls.Add(this.txtManufacturer);
-            this.Controls.Add(this.lblPurchaseDate);
             this.Controls.Add(this.txtSystemName);
             this.Controls.Add(this.lblAdditionalNotes);
             this.Controls.Add(this.lblEmployee);
@@ -245,19 +266,21 @@
         private System.Windows.Forms.TextBox txtAdditionalNotes;
         private System.Windows.Forms.ComboBox cmbEmployee;
         private System.Windows.Forms.Label lblSystemName;
-        private System.Windows.Forms.TextBox txtPurchaseDate;
         private System.Windows.Forms.Label lblManufacturer;
         private System.Windows.Forms.Label lblModel;
         private System.Windows.Forms.TextBox txtHardwareType;
         private System.Windows.Forms.Label lblHardwareType;
         private System.Windows.Forms.TextBox txtModel;
         private System.Windows.Forms.TextBox txtManufacturer;
-        private System.Windows.Forms.Label lblPurchaseDate;
         private System.Windows.Forms.TextBox txtSystemName;
         private System.Windows.Forms.Label lblAdditionalNotes;
         private System.Windows.Forms.Label lblEmployee;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.TextBox txtPurchaseDate;
+        private System.Windows.Forms.TextBox txtIPAddress;
+        private System.Windows.Forms.Label lblIPAddress;
+        private System.Windows.Forms.Label lblPurchaseDate;
     }
 }

@@ -73,14 +73,17 @@ namespace ScottishGlen_Asset_Tracker
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
+            // Checks if a row has been selected
             if (dgvHardwareAssets.SelectedRows.Count == 0)
             {
                 MessageBox.Show("No asset selected. Please select an asset to edit.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
+            // Grabs the selected asset ID from DataGridView
             int assetID = Convert.ToInt32(dgvHardwareAssets.SelectedRows[0].Cells["Asset ID"].Value);
 
+            // Opens the EditHardwareAsset form and passes the selected asset ID to it
             EditHardwareAsset editAsset = new EditHardwareAsset(assetID);
             editAsset.Show();
         }
