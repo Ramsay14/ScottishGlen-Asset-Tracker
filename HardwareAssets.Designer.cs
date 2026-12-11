@@ -92,6 +92,7 @@
             this.btnDeleteAsset.TabIndex = 11;
             this.btnDeleteAsset.Text = "Delete Asset";
             this.btnDeleteAsset.UseVisualStyleBackColor = false;
+            this.btnDeleteAsset.Click += new System.EventHandler(this.btnDeleteAsset_Click);
             // 
             // btnEditAsset
             // 

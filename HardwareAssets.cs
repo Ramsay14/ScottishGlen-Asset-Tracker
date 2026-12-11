@@ -5,6 +5,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -97,6 +98,82 @@ namespace ScottishGlen_Asset_Tracker
             editAsset.Show();
         }
 
-        
+
+        // Event handler to delete the selected hardware asset
+        private void btnDeleteAsset_Click(object sender, EventArgs e)
+        {
+            // Checks if a row has been selected
+            if (dgvHardwareAssets.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("No asset selected. Please select an asset to delete.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Grabs the selected asset ID from DataGridView
+            int assetID = Convert.ToInt32(dgvHardwareAssets.SelectedRows[0].Cells["Asset ID"].Value);
+
+            // Confirmation dialog for deletion
+            DialogResult result = MessageBox.Show("Are you sure you want to delete this hardware asset?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+            //
+            if (result == DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                // Connection string to connect to the SQL Server database
+                const string connectionString =
+                    "Data Source=tolmount.abertay.ac.uk;Initial Catalog=mssql2507934;Persist Security Info=True;User ID=mssql2507934;Password=6ehwx7VQMW;Encrypt=False;Connect Timeout=10";
+
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    using (SqlTransaction transaction = connection.BeginTransaction())
+                    {
+                        // SQL query to delete the asset link for the selected asset
+                        const string linkQuery = @"
+                            DELETE FROM AssetTrackingDB.AssetLinks
+                            WHERE hardwareAssetID = @AssetID;";
+
+                        using (SqlCommand cmd = new SqlCommand(linkQuery, connection, transaction))
+                        {
+                            cmd.Parameters.AddWithValue("@AssetID", assetID);
+                            cmd.ExecuteNonQuery();
+                        }
+
+                        // SQL query to delete the asset link for the selected asset
+                        const string assetQuery = @"
+                            DELETE FROM AssetTrackingDB.HardwareAssets
+                            WHERE hardwareAssetID = @AssetID;";
+
+                        using (SqlCommand cmd = new SqlCommand(assetQuery, connection, transaction))
+                        {
+                            // Uses parameter to prevent SQL injection
+                            cmd.Parameters.AddWithValue("@AssetID", assetID);
+                            int rowsAffected = cmd.ExecuteNonQuery();
+
+                            // Checks if the asset was found and deleted
+                            if (rowsAffected != 1)
+                            {
+                                MessageBox.Show("This asset could not be found.", "Deletion Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            }
+                        }
+
+                        // Commit both deletions if successful
+                        transaction.Commit();
+                        MessageBox.Show("Hardware asset deleted successfully.", "Deletion Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                        LoadHardwareAssets(sender, e); // Refreshes the DataGridView
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while deleting the hardware asset: " + ex.Message, "Deletion Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
     }
 }
