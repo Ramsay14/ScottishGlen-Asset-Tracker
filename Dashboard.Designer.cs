@@ -37,7 +37,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(200, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(810, 611);
+            this.panel1.Size = new System.Drawing.Size(884, 646);
             this.panel1.TabIndex = 1;
             // 
             // navMenu1
@@ -46,14 +46,14 @@
             this.navMenu1.ForeColor = System.Drawing.Color.SlateBlue;
             this.navMenu1.Location = new System.Drawing.Point(0, 0);
             this.navMenu1.Name = "navMenu1";
-            this.navMenu1.Size = new System.Drawing.Size(200, 611);
+            this.navMenu1.Size = new System.Drawing.Size(200, 646);
             this.navMenu1.TabIndex = 2;
             // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1010, 611);
+            this.ClientSize = new System.Drawing.Size(1084, 646);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.navMenu1);
             this.Name = "Dashboard";

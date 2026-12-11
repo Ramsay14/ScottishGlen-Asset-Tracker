@@ -47,7 +47,7 @@
             this.navMenu1.ForeColor = System.Drawing.Color.SlateBlue;
             this.navMenu1.Location = new System.Drawing.Point(0, 0);
             this.navMenu1.Name = "navMenu1";
-            this.navMenu1.Size = new System.Drawing.Size(200, 611);
+            this.navMenu1.Size = new System.Drawing.Size(200, 646);
             this.navMenu1.TabIndex = 0;
             // 
             // panel1
@@ -61,7 +61,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(200, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(810, 611);
+            this.panel1.Size = new System.Drawing.Size(884, 646);
             this.panel1.TabIndex = 1;
             // 
             // lblTitle
@@ -80,11 +80,11 @@
             this.dgvHardwareAssets.AllowUserToDeleteRows = false;
             this.dgvHardwareAssets.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvHardwareAssets.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvHardwareAssets.Location = new System.Drawing.Point(70, 156);
+            this.dgvHardwareAssets.Location = new System.Drawing.Point(78, 156);
             this.dgvHardwareAssets.MultiSelect = false;
             this.dgvHardwareAssets.Name = "dgvHardwareAssets";
             this.dgvHardwareAssets.ReadOnly = true;
-            this.dgvHardwareAssets.Size = new System.Drawing.Size(679, 306);
+            this.dgvHardwareAssets.Size = new System.Drawing.Size(734, 306);
             this.dgvHardwareAssets.TabIndex = 3;
             // 
             // txtSearch
@@ -92,7 +92,7 @@
             this.txtSearch.BackColor = System.Drawing.Color.WhiteSmoke;
             this.txtSearch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtSearch.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearch.Location = new System.Drawing.Point(70, 122);
+            this.txtSearch.Location = new System.Drawing.Point(78, 120);
             this.txtSearch.Multiline = true;
             this.txtSearch.Name = "txtSearch";
             this.txtSearch.Size = new System.Drawing.Size(512, 30);
@@ -106,7 +106,7 @@
             this.btnRefresh.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.btnRefresh.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRefresh.ForeColor = System.Drawing.Color.White;
-            this.btnRefresh.Location = new System.Drawing.Point(721, 120);
+            this.btnRefresh.Location = new System.Drawing.Point(784, 122);
             this.btnRefresh.Name = "btnRefresh";
             this.btnRefresh.Size = new System.Drawing.Size(28, 28);
             this.btnRefresh.TabIndex = 9;
@@ -119,7 +119,7 @@
             this.btnEditAsset.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnEditAsset.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEditAsset.ForeColor = System.Drawing.Color.White;
-            this.btnEditAsset.Location = new System.Drawing.Point(185, 497);
+            this.btnEditAsset.Location = new System.Drawing.Point(78, 497);
             this.btnEditAsset.Name = "btnEditAsset";
             this.btnEditAsset.Size = new System.Drawing.Size(110, 45);
             this.btnEditAsset.TabIndex = 10;
@@ -132,7 +132,7 @@
             this.btnDeleteAsset.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnDeleteAsset.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDeleteAsset.ForeColor = System.Drawing.Color.White;
-            this.btnDeleteAsset.Location = new System.Drawing.Point(472, 497);
+            this.btnDeleteAsset.Location = new System.Drawing.Point(224, 497);
             this.btnDeleteAsset.Name = "btnDeleteAsset";
             this.btnDeleteAsset.Size = new System.Drawing.Size(110, 45);
             this.btnDeleteAsset.TabIndex = 11;
@@ -143,7 +143,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1010, 611);
+            this.ClientSize = new System.Drawing.Size(1084, 646);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.navMenu1);
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));

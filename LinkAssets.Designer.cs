@@ -67,10 +67,10 @@
             this.panel1.Controls.Add(this.lblHardwareAsset);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.cmbHardwareAssets);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(200, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(810, 611);
+            this.panel1.Size = new System.Drawing.Size(884, 646);
             this.panel1.TabIndex = 2;
             // 
             // btnRefresh
@@ -80,7 +80,7 @@
             this.btnRefresh.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.btnRefresh.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRefresh.ForeColor = System.Drawing.Color.White;
-            this.btnRefresh.Location = new System.Drawing.Point(709, 241);
+            this.btnRefresh.Location = new System.Drawing.Point(790, 241);
             this.btnRefresh.Name = "btnRefresh";
             this.btnRefresh.Size = new System.Drawing.Size(28, 28);
             this.btnRefresh.TabIndex = 8;
@@ -122,7 +122,7 @@
             this.dgvAssetsLinked.Name = "dgvAssetsLinked";
             this.dgvAssetsLinked.ReadOnly = true;
             this.dgvAssetsLinked.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvAssetsLinked.Size = new System.Drawing.Size(659, 301);
+            this.dgvAssetsLinked.Size = new System.Drawing.Size(740, 301);
             this.dgvAssetsLinked.TabIndex = 5;
             // 
             // lblSoftwareAsset
@@ -173,16 +173,16 @@
             this.navMenu1.ForeColor = System.Drawing.Color.SlateBlue;
             this.navMenu1.Location = new System.Drawing.Point(0, 0);
             this.navMenu1.Name = "navMenu1";
-            this.navMenu1.Size = new System.Drawing.Size(200, 611);
+            this.navMenu1.Size = new System.Drawing.Size(200, 646);
             this.navMenu1.TabIndex = 3;
             // 
             // LinkAssets
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1010, 611);
-            this.Controls.Add(this.navMenu1);
+            this.ClientSize = new System.Drawing.Size(1084, 646);
             this.Controls.Add(this.panel1);
+            this.Controls.Add(this.navMenu1);
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "LinkAssets";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
