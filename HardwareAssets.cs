@@ -69,5 +69,20 @@ namespace ScottishGlen_Asset_Tracker
         {
             LoadHardwareAssets(sender, e);
         }
+
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            if (dgvHardwareAssets.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("No asset selected. Please select an asset to edit.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int assetID = Convert.ToInt32(dgvHardwareAssets.SelectedRows[0].Cells["Asset ID"].Value);
+
+            EditHardwareAsset editAsset = new EditHardwareAsset(assetID);
+            editAsset.Show();
+        }
     }
 }

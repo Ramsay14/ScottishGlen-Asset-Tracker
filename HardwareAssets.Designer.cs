@@ -84,6 +84,7 @@
             this.dgvHardwareAssets.MultiSelect = false;
             this.dgvHardwareAssets.Name = "dgvHardwareAssets";
             this.dgvHardwareAssets.ReadOnly = true;
+            this.dgvHardwareAssets.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvHardwareAssets.Size = new System.Drawing.Size(734, 306);
             this.dgvHardwareAssets.TabIndex = 3;
             // 

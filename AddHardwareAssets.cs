@@ -177,7 +177,10 @@ namespace ScottishGlen_Asset_Tracker
             cmbEmployee.SelectedIndex = -1;
 
             MessageBox.Show("Asset addition cancelled.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            this.Close();
+            this.Hide();
+
+            HardwareAssets hardwareAssets = new HardwareAssets();
+            hardwareAssets.Show();
         }
     }
 }
