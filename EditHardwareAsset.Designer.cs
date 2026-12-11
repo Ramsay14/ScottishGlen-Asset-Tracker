@@ -206,7 +206,6 @@
             // 
             this.txtIPAddress.Location = new System.Drawing.Point(352, 411);
             this.txtIPAddress.Name = "txtIPAddress";
-            this.txtIPAddress.ReadOnly = true;
             this.txtIPAddress.Size = new System.Drawing.Size(159, 22);
             this.txtIPAddress.TabIndex = 40;
             // 

@@ -63,11 +63,11 @@
     <Compile Include="Dashboard.Designer.cs">
       <DependentUpon>Dashboard.cs</DependentUpon>
     </Compile>
-    <Compile Include="AddHardwareAssets.cs">
+    <Compile Include="AddHardwareAsset.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AddHardwareAssets.Designer.cs">
-      <DependentUpon>AddHardwareAssets.cs</DependentUpon>
+    <Compile Include="AddHardwareAsset.Designer.cs">
+      <DependentUpon>AddHardwareAsset.cs</DependentUpon>
     </Compile>
     <Compile Include="EditHardwareAsset.cs">
       <SubType>Form</SubType>
@@ -128,8 +128,8 @@
     <EmbeddedResource Include="Employees.resx">
       <DependentUpon>Employees.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="AddHardwareAssets.resx">
-      <DependentUpon>AddHardwareAssets.cs</DependentUpon>
+    <EmbeddedResource Include="AddHardwareAsset.resx">
+      <DependentUpon>AddHardwareAsset.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="HardwareAssets.resx">
       <DependentUpon>HardwareAssets.cs</DependentUpon>

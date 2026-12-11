@@ -71,6 +71,15 @@ namespace ScottishGlen_Asset_Tracker
         }
 
 
+        // Event handler to open the AddHardwareAsset form
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            AddHardwareAsset addAsset = new AddHardwareAsset();
+            addAsset.Show();
+        }
+
+
+        // Event handler to open the EditHardwareAsset form
         private void btnEdit_Click(object sender, EventArgs e)
         {
             // Checks if a row has been selected
@@ -87,5 +96,7 @@ namespace ScottishGlen_Asset_Tracker
             EditHardwareAsset editAsset = new EditHardwareAsset(assetID);
             editAsset.Show();
         }
+
+        
     }
 }

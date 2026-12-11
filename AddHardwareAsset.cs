@@ -15,22 +15,25 @@ using System.Linq.Expressions;
 
 namespace ScottishGlen_Asset_Tracker
 {
-    public partial class AddHardwareAssets : Form
+    public partial class AddHardwareAsset : Form
     {
-        public AddHardwareAssets()
+        public AddHardwareAsset()
         {
             InitializeComponent();
         }
 
+        // Holds the hardware information
         public string systemName { get; set; }
         public string manufacturer { get; set; }
         public string model { get; set; }
         public string hardwareType { get; set; }
         public string IPAddress { get; set; }
 
-        public AddHardwareAssets GrabHardwareInfo()
+
+        // Method to grab hardware information from the system
+        public AddHardwareAsset LoadHardwareInfo()
         {
-            AddHardwareAssets hardwareInfo = new AddHardwareAssets();
+            AddHardwareAsset hardwareInfo = new AddHardwareAsset();
 
             try
             {
@@ -79,7 +82,9 @@ namespace ScottishGlen_Asset_Tracker
             return hardwareInfo;
         }
 
-        private void GrabEmployeeList()
+
+        // Method to load employee details into ComboBox
+        private void LoadEmployeeList()
         {
             try
             {
@@ -90,11 +95,13 @@ namespace ScottishGlen_Asset_Tracker
                 {
                     connection.Open();
 
+                    // SQL query to grab employee details
                     const string query =
                         "SELECT employeeID, firstName + ' ' + lastName AS fullName " +
                         "FROM AssetTrackingDB.Employees " +
                         "ORDER BY lastName, firstName";
 
+                    // Inputs employee details into the ComboBox 
                     using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
                     {
                         DataTable employeeTable = new DataTable();
@@ -113,9 +120,12 @@ namespace ScottishGlen_Asset_Tracker
             }
         }
 
+
+        // Event handler for the form load event
         private void AddAsset_Load(object sender, EventArgs e)
         {
-            AddHardwareAssets systemInfo = GrabHardwareInfo();
+            // Loads the hardware info into the form
+            AddHardwareAsset systemInfo = LoadHardwareInfo();
 
             txtSystemName.Text = systemInfo.systemName;
             txtManufacturer.Text = systemInfo.manufacturer;
@@ -123,11 +133,15 @@ namespace ScottishGlen_Asset_Tracker
             txtHardwareType.Text = systemInfo.hardwareType;
             txtIPAddress.Text = systemInfo.IPAddress;
 
-            GrabEmployeeList();
+            // Runs the method to load the employee list into the ComboBox
+            LoadEmployeeList();
         }
 
+
+        // Event handler for the Add button click event
         private void btnAdd_Click(object sender, EventArgs e)
         {
+            // Checks if an employee has been selected
             if (cmbEmployee.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select an employee", "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -143,12 +157,15 @@ namespace ScottishGlen_Asset_Tracker
                 {
                     connection.Open();
 
+                    // SQL query to insert new asset into the database
                     const string query =
                         "INSERT INTO AssetTrackingDB.HardwareAssets (systemName, manufacturer, model, hardwareType, IPAddress, purchaseDate, notes, employeeID) " +
                         "VALUES (@SystemName, @Manufacturer, @Model, @HardwareType, @IPAddress, @PurchaseDate, @AdditionalNotes, @EmployeeID)";
 
+                    // Executes the SQL command to add the new hardware asset to the database
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
+                        // Uses parameters to prevent SQL injection
                         command.Parameters.AddWithValue("@SystemName", txtSystemName.Text);
                         command.Parameters.AddWithValue("@Manufacturer", txtManufacturer.Text);
                         command.Parameters.AddWithValue("@Model", txtModel.Text);
@@ -170,8 +187,11 @@ namespace ScottishGlen_Asset_Tracker
             }
         }
 
+
+        // Event handler for the Cancel button click event
         private void btnCancel_Click(object sender, EventArgs e)
         {
+            // Clears the form fields
             txtPurchaseDate.Text = string.Empty;
             txtAdditionalNotes.Text = string.Empty;
             cmbEmployee.SelectedIndex = -1;

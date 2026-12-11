@@ -49,13 +49,13 @@ namespace ScottishGlen_Asset_Tracker
         {
             Form currentForm = this.FindForm();
 
-            if (currentForm is AddHardwareAssets)
+            if (currentForm is AddHardwareAsset)
             {
                 return; // Already on the HardwareAssets form, do nothing
             }
 
             // Navigate to the HardwareAssets form
-            NavigateTo(new AddHardwareAssets());
+            NavigateTo(new AddHardwareAsset());
         }
 
         private void btnSoftwareAssets_Click(object sender, EventArgs e)

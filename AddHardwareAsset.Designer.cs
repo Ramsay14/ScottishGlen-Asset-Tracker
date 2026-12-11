@@ -1,6 +1,6 @@
 ﻿namespace ScottishGlen_Asset_Tracker
 {
-    partial class AddHardwareAssets
+    partial class AddHardwareAsset
     {
         /// <summary>
         /// Required designer variable.
