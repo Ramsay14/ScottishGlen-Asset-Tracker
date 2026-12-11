@@ -64,7 +64,7 @@
             // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 14.25F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.Location = new System.Drawing.Point(284, 26);
+            this.lblTitle.Location = new System.Drawing.Point(285, 25);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(201, 25);
             this.lblTitle.TabIndex = 1;
@@ -253,7 +253,7 @@
             this.navMenu1.Size = new System.Drawing.Size(200, 611);
             this.navMenu1.TabIndex = 19;
             // 
-            // HardwareAssets
+            // AddHardwareAssets
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -262,7 +262,7 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.navMenu1);
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Name = "HardwareAssets";
+            this.Name = "AddHardwareAssets";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Hardware Assets";
             this.Load += new System.EventHandler(this.AddAsset_Load);
