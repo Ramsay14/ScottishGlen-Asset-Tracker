@@ -116,7 +116,7 @@ namespace ScottishGlen_Asset_Tracker
             DialogResult result = MessageBox.Show("Are you sure you want to delete this hardware asset?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
             //
-            if (result == DialogResult.Yes)
+            if (result != DialogResult.Yes)
             {
                 return;
             }
