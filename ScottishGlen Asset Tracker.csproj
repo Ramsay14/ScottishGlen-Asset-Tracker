@@ -164,6 +164,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Software Assets Forms\AddSoftwareAsset.resx">
+      <DependentUpon>AddSoftwareAsset.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Software Assets Forms\EditSoftwareAsset.resx">
       <DependentUpon>EditSoftwareAsset.cs</DependentUpon>
     </EmbeddedResource>
