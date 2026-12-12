@@ -100,7 +100,7 @@ namespace ScottishGlen_Asset_Tracker
 
 
         // Event handler to delete the selected hardware asset
-        private void btnDeleteAsset_Click(object sender, EventArgs e)
+        private void btnDelete_Click(object sender, EventArgs e)
         {
             // Checks if a row has been selected
             if (dgvHardwareAssets.SelectedRows.Count == 0)

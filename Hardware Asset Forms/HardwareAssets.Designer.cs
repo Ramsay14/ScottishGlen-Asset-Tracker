@@ -32,8 +32,8 @@
             this.navMenu1 = new ScottishGlen_Asset_Tracker.NavMenu();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnAdd = new System.Windows.Forms.Button();
-            this.btnDeleteAsset = new System.Windows.Forms.Button();
-            this.btnEditAsset = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnEdit = new System.Windows.Forms.Button();
             this.btnRefresh = new System.Windows.Forms.Button();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.dgvHardwareAssets = new System.Windows.Forms.DataGridView();
@@ -54,8 +54,8 @@
             // panel1
             // 
             this.panel1.Controls.Add(this.btnAdd);
-            this.panel1.Controls.Add(this.btnDeleteAsset);
-            this.panel1.Controls.Add(this.btnEditAsset);
+            this.panel1.Controls.Add(this.btnDelete);
+            this.panel1.Controls.Add(this.btnEdit);
             this.panel1.Controls.Add(this.btnRefresh);
             this.panel1.Controls.Add(this.txtSearch);
             this.panel1.Controls.Add(this.dgvHardwareAssets);
@@ -80,33 +80,33 @@
             this.btnAdd.UseVisualStyleBackColor = false;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
-            // btnDeleteAsset
+            // btnDelete
             // 
-            this.btnDeleteAsset.BackColor = System.Drawing.Color.DarkSlateBlue;
-            this.btnDeleteAsset.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnDeleteAsset.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDeleteAsset.ForeColor = System.Drawing.Color.White;
-            this.btnDeleteAsset.Location = new System.Drawing.Point(375, 491);
-            this.btnDeleteAsset.Name = "btnDeleteAsset";
-            this.btnDeleteAsset.Size = new System.Drawing.Size(110, 45);
-            this.btnDeleteAsset.TabIndex = 11;
-            this.btnDeleteAsset.Text = "Delete Asset";
-            this.btnDeleteAsset.UseVisualStyleBackColor = false;
-            this.btnDeleteAsset.Click += new System.EventHandler(this.btnDeleteAsset_Click);
+            this.btnDelete.BackColor = System.Drawing.Color.DarkSlateBlue;
+            this.btnDelete.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDelete.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDelete.ForeColor = System.Drawing.Color.White;
+            this.btnDelete.Location = new System.Drawing.Point(375, 491);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(110, 45);
+            this.btnDelete.TabIndex = 11;
+            this.btnDelete.Text = "Delete Asset";
+            this.btnDelete.UseVisualStyleBackColor = false;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
-            // btnEditAsset
+            // btnEdit
             // 
-            this.btnEditAsset.BackColor = System.Drawing.Color.DarkSlateBlue;
-            this.btnEditAsset.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnEditAsset.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnEditAsset.ForeColor = System.Drawing.Color.White;
-            this.btnEditAsset.Location = new System.Drawing.Point(228, 491);
-            this.btnEditAsset.Name = "btnEditAsset";
-            this.btnEditAsset.Size = new System.Drawing.Size(110, 45);
-            this.btnEditAsset.TabIndex = 10;
-            this.btnEditAsset.Text = "Edit Asset";
-            this.btnEditAsset.UseVisualStyleBackColor = false;
-            this.btnEditAsset.Click += new System.EventHandler(this.btnEdit_Click);
+            this.btnEdit.BackColor = System.Drawing.Color.DarkSlateBlue;
+            this.btnEdit.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEdit.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnEdit.ForeColor = System.Drawing.Color.White;
+            this.btnEdit.Location = new System.Drawing.Point(228, 491);
+            this.btnEdit.Name = "btnEdit";
+            this.btnEdit.Size = new System.Drawing.Size(110, 45);
+            this.btnEdit.TabIndex = 10;
+            this.btnEdit.Text = "Edit Asset";
+            this.btnEdit.UseVisualStyleBackColor = false;
+            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             // 
             // btnRefresh
             // 
@@ -184,8 +184,8 @@
         private System.Windows.Forms.DataGridView dgvHardwareAssets;
         private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.Button btnRefresh;
-        private System.Windows.Forms.Button btnDeleteAsset;
-        private System.Windows.Forms.Button btnEditAsset;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnEdit;
         private System.Windows.Forms.Button btnAdd;
     }
 }
