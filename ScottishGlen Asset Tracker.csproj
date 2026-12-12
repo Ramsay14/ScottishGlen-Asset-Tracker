@@ -63,16 +63,16 @@
     <Compile Include="Dashboard.Designer.cs">
       <DependentUpon>Dashboard.cs</DependentUpon>
     </Compile>
-    <Compile Include="AddHardwareAsset.cs">
+    <Compile Include="Hardware Asset Forms\AddHardwareAsset.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AddHardwareAsset.Designer.cs">
+    <Compile Include="Hardware Asset Forms\AddHardwareAsset.Designer.cs">
       <DependentUpon>AddHardwareAsset.cs</DependentUpon>
     </Compile>
-    <Compile Include="EditHardwareAsset.cs">
+    <Compile Include="Hardware Asset Forms\EditHardwareAsset.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="EditHardwareAsset.Designer.cs">
+    <Compile Include="Hardware Asset Forms\EditHardwareAsset.Designer.cs">
       <DependentUpon>EditHardwareAsset.cs</DependentUpon>
     </Compile>
     <Compile Include="Employees.cs">
@@ -81,10 +81,10 @@
     <Compile Include="Employees.Designer.cs">
       <DependentUpon>Employees.cs</DependentUpon>
     </Compile>
-    <Compile Include="HardwareAssets.cs">
+    <Compile Include="Hardware Asset Forms\HardwareAssets.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="HardwareAssets.Designer.cs">
+    <Compile Include="Hardware Asset Forms\HardwareAssets.Designer.cs">
       <DependentUpon>HardwareAssets.cs</DependentUpon>
     </Compile>
     <Compile Include="LinkAssets.cs">
@@ -107,10 +107,10 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SoftwareAssets.cs">
+    <Compile Include="Software Assets Forms\SoftwareAssets.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="SoftwareAssets.Designer.cs">
+    <Compile Include="Software Assets Forms\SoftwareAssets.Designer.cs">
       <DependentUpon>SoftwareAssets.cs</DependentUpon>
     </Compile>
     <Compile Include="Vulnerabilities.cs">
@@ -122,16 +122,16 @@
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="EditHardwareAsset.resx">
+    <EmbeddedResource Include="Hardware Asset Forms\EditHardwareAsset.resx">
       <DependentUpon>EditHardwareAsset.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Employees.resx">
       <DependentUpon>Employees.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="AddHardwareAsset.resx">
+    <EmbeddedResource Include="Hardware Asset Forms\AddHardwareAsset.resx">
       <DependentUpon>AddHardwareAsset.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="HardwareAssets.resx">
+    <EmbeddedResource Include="Hardware Asset Forms\HardwareAssets.resx">
       <DependentUpon>HardwareAssets.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LinkAssets.resx">
@@ -152,7 +152,7 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="SoftwareAssets.resx">
+    <EmbeddedResource Include="Software Assets Forms\SoftwareAssets.resx">
       <DependentUpon>SoftwareAssets.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Vulnerabilities.resx">
@@ -172,6 +172,7 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
