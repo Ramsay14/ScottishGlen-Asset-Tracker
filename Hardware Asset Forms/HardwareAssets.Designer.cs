@@ -133,6 +133,8 @@
             this.txtSearch.Size = new System.Drawing.Size(512, 30);
             this.txtSearch.TabIndex = 4;
             this.txtSearch.Text = "Search hardware assets...";
+            this.txtSearch.Click += new System.EventHandler(this.txtSearch_Click);
+            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
             // 
             // dgvHardwareAssets
             // 
@@ -168,7 +170,7 @@
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "HardwareAssets";
             this.Text = "HardwareAssets";
-            this.Load += new System.EventHandler(this.LoadHardwareAssets);
+            this.Load += new System.EventHandler(this.StartHardwareAssets);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvHardwareAssets)).EndInit();

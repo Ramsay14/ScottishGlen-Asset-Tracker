@@ -19,8 +19,14 @@ namespace ScottishGlen_Asset_Tracker
             InitializeComponent();
         }
 
+        private void StartHardwareAssets(object sender, EventArgs e)
+        {
+            LoadHardwareAssets();
+        }
+
+
         // Method to load the hardware assets from the database
-        private void LoadHardwareAssets(object sender, EventArgs e)
+        private void LoadHardwareAssets(string searchTerm = "")
         {
             try
             {
@@ -34,7 +40,7 @@ namespace ScottishGlen_Asset_Tracker
 
                     // SQL query to grab hardware assets and employee assigned to each asset
                     const string query = @" 
-                        SELECT 
+                        SELECT  
                             HardwareAssets.hardwareAssetID AS [Asset ID],
                             HardwareAssets.systemName AS [System Name],
                             HardwareAssets.manufacturer AS [Manufacturer],
@@ -46,14 +52,27 @@ namespace ScottishGlen_Asset_Tracker
                             Employees.firstName + ' ' + Employees.lastName AS [Assigned To]
                     FROM AssetTrackingDB.HardwareAssets
                     INNER JOIN AssetTrackingDB.Employees ON HardwareAssets.employeeID = Employees.employeeID
+                    WHERE 
+                        HardwareAssets.systemName LIKE @SearchTerm OR
+                        HardwareAssets.manufacturer LIKE @SearchTerm OR
+                        HardwareAssets.model LIKE @SearchTerm OR
+                        HardwareAssets.hardwareType LIKE @SearchTerm OR
+                        HardwareAssets.IPAddress LIKE @SearchTerm OR
+                        Employees.firstName + ' ' + Employees.lastName LIKE @SearchTerm 
                     ORDER BY HardwareAssets.hardwareAssetID;";
 
-                    // Fills the DataGridView with the hardware assets data
-                    using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
                     {
-                        DataTable hardwareTable = new DataTable();
-                        adapter.Fill(hardwareTable);
-                        dgvHardwareAssets.DataSource = hardwareTable;
+                        // Uses parameter to prevent SQL injection
+                        cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchTerm.Trim() + "%");
+
+                        // Fills the DataGridView with the hardware assets data
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                        {
+                            DataTable hardwareTable = new DataTable();
+                            adapter.Fill(hardwareTable);
+                            dgvHardwareAssets.DataSource = hardwareTable;
+                        }
                     }
                 }
             }
@@ -65,10 +84,23 @@ namespace ScottishGlen_Asset_Tracker
         }
 
 
+        private void txtSearch_Click(object sender, EventArgs e)
+        {
+            txtSearch.Clear();
+        }
+
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            LoadHardwareAssets(txtSearch.Text);
+        }
+
+
         // Event handler to reload the hardware assets
         private void btnRefresh_Click(object sender, EventArgs e)
         {
-            LoadHardwareAssets(sender, e);
+            txtSearch.Clear();
+            LoadHardwareAssets();
         }
 
 
@@ -166,7 +198,7 @@ namespace ScottishGlen_Asset_Tracker
                         transaction.Commit();
                         MessageBox.Show("Hardware asset deleted successfully.", "Deletion Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                        LoadHardwareAssets(sender, e); // Refreshes the DataGridView
+                        LoadHardwareAssets(); // Refreshes the DataGridView
                     }
                 }
             }
