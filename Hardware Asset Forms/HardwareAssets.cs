@@ -19,6 +19,8 @@ namespace ScottishGlen_Asset_Tracker
             InitializeComponent();
         }
 
+
+        // Loads the hardware assets when the form is loaded
         private void StartHardwareAssets(object sender, EventArgs e)
         {
             LoadHardwareAssets();
@@ -84,12 +86,14 @@ namespace ScottishGlen_Asset_Tracker
         }
 
 
+        // Event handler to clear the search box when clicked
         private void txtSearch_Click(object sender, EventArgs e)
         {
             txtSearch.Clear();
         }
 
 
+        // Event handler to filter the hardware assets based on the search term
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
             LoadHardwareAssets(txtSearch.Text);

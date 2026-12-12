@@ -79,6 +79,7 @@
             this.btnAdd.TabIndex = 19;
             this.btnAdd.Text = "Add Asset";
             this.btnAdd.UseVisualStyleBackColor = false;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // btnDelete
             // 
@@ -92,6 +93,7 @@
             this.btnDelete.TabIndex = 18;
             this.btnDelete.Text = "Delete Asset";
             this.btnDelete.UseVisualStyleBackColor = false;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // btnEdit
             // 
@@ -105,6 +107,7 @@
             this.btnEdit.TabIndex = 17;
             this.btnEdit.Text = "Edit Asset";
             this.btnEdit.UseVisualStyleBackColor = false;
+            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             // 
             // btnRefresh
             // 
@@ -118,6 +121,7 @@
             this.btnRefresh.Size = new System.Drawing.Size(28, 28);
             this.btnRefresh.TabIndex = 16;
             this.btnRefresh.UseVisualStyleBackColor = false;
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
             // 
             // txtSearch
             // 
@@ -130,6 +134,8 @@
             this.txtSearch.Size = new System.Drawing.Size(512, 30);
             this.txtSearch.TabIndex = 15;
             this.txtSearch.Text = "Search software assets...";
+            this.txtSearch.Click += new System.EventHandler(this.txtSearch_Click);
+            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
             // 
             // dgvSoftwareAssets
             // 
@@ -165,6 +171,7 @@
             this.Name = "SoftwareAssets";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Software Assets";
+            this.Load += new System.EventHandler(this.StartSoftwareAssets);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSoftwareAssets)).EndInit();
