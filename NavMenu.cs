@@ -49,26 +49,26 @@ namespace ScottishGlen_Asset_Tracker
         {
             Form currentForm = this.FindForm();
 
-            if (currentForm is AddHardwareAsset)
+            if (currentForm is Hardware_Assets_Forms.AddHardwareAsset)
             {
                 return; // Already on the HardwareAssets form, do nothing
             }
 
             // Navigate to the HardwareAssets form
-            NavigateTo(new AddHardwareAsset());
+            NavigateTo(new Hardware_Assets_Forms.AddHardwareAsset());
         }
 
         private void btnSoftwareAssets_Click(object sender, EventArgs e)
         {
             Form currentForm = this.FindForm();
 
-            if (currentForm is SoftwareAssets)
+            if (currentForm is Software_Assets_Forms.SoftwareAssets)
             {
                 return; // Already on the SoftwareAssets form, do nothing
             }
 
             // Navigate to the SoftwareAssets form
-            NavigateTo(new SoftwareAssets());
+            NavigateTo(new Software_Assets_Forms.SoftwareAssets());
         }
 
         private void btnLinkAssets_Click(object sender, EventArgs e)

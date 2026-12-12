@@ -107,6 +107,18 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Software Assets Forms\AddSoftwareAsset.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Software Assets Forms\AddSoftwareAsset.Designer.cs">
+      <DependentUpon>AddSoftwareAsset.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Software Assets Forms\EditSoftwareAsset.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Software Assets Forms\EditSoftwareAsset.Designer.cs">
+      <DependentUpon>EditSoftwareAsset.cs</DependentUpon>
+    </Compile>
     <Compile Include="Software Assets Forms\SoftwareAssets.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -152,6 +164,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Software Assets Forms\EditSoftwareAsset.resx">
+      <DependentUpon>EditSoftwareAsset.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Software Assets Forms\SoftwareAssets.resx">
       <DependentUpon>SoftwareAssets.cs</DependentUpon>
     </EmbeddedResource>

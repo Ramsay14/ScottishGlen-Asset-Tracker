@@ -13,7 +13,7 @@ using System.Windows.Forms;
 using System.Data.SqlClient;
 using System.Linq.Expressions;
 
-namespace ScottishGlen_Asset_Tracker
+namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
 {
     public partial class AddHardwareAsset : Form
     {

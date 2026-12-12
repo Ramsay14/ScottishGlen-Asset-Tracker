@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ScottishGlen_Asset_Tracker
+namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
 {
     public partial class HardwareAssets : Form
     {

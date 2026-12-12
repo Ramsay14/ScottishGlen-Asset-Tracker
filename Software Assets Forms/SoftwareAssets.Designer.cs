@@ -1,4 +1,4 @@
-﻿namespace ScottishGlen_Asset_Tracker
+﻿namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
 {
     partial class SoftwareAssets
     {

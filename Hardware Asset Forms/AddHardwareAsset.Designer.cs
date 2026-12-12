@@ -1,4 +1,4 @@
-﻿namespace ScottishGlen_Asset_Tracker
+﻿namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
 {
     partial class AddHardwareAsset
     {

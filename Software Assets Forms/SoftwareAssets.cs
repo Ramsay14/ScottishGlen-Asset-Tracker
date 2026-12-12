@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ScottishGlen_Asset_Tracker
+namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
 {
     public partial class SoftwareAssets : Form
     {
@@ -32,7 +32,7 @@ namespace ScottishGlen_Asset_Tracker
             {
                 // Connection string to connect to the SQL Server database
                 const string connectionString =
-                    "Data Source=tolmount.abertay.ac.uk;Initial Catalog=mssql2507934;Persist Security Info=True;User ID=mssql2507934;Password=6ehwx7VQWM;Encrypt=False;Connect Timeout=10";
+                    "Data Source=tolmount.abertay.ac.uk;Initial Catalog=mssql2507934;Persist Security Info=True;User ID=mssql2507934;Password=6ehwx7VQMW;Encrypt=False;Connect Timeout=10";
 
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
@@ -42,14 +42,14 @@ namespace ScottishGlen_Asset_Tracker
                     const string query = @" 
                         SELECT  
                             SoftwareAssets.softwareAssetID AS [Asset ID],
-                            SoftwareAssets.softwareName AS [OS Name],
-                            SoftwareAssets.version AS [OS Version],
+                            SoftwareAssets.OSName AS [OS Name],
+                            SoftwareAssets.OSVersion AS [OS Version],
                             SoftwareAssets.manufacturer AS [Manufacturer]
                     FROM AssetTrackingDB.SoftwareAssets
                     WHERE 
                         SoftwareAssets.softwareAssetID LIKE @SearchTerm OR
-                        SoftwareAssets.softwareName LIKE @SearchTerm OR
-                        SoftwareAssets.version LIKE @SearchTerm OR
+                        SoftwareAssets.OSName LIKE @SearchTerm OR
+                        SoftwareAssets.OSVersion LIKE @SearchTerm OR
                         SoftwareAssets.manufacturer LIKE @SearchTerm
                     ORDER BY SoftwareAssets.softwareAssetID;";
 
