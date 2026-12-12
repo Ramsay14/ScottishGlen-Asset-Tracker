@@ -102,15 +102,16 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                         SET 
                             OSName = @OSName,
                             OSVersion = @OSVersion,
-                            manufacturer = @manufacturer
+                            manufacturer = @Manufacturer
                         WHERE softwareAssetID = @softwareAssetID; ";
 
                 // Executes the query with parameters and trim to prevent SQL injection
                 using (SqlCommand cmd = new SqlCommand(query, connection))
                 {
+                    cmd.Parameters.AddWithValue("@softwareAssetID", softwareAssetID);
                     cmd.Parameters.AddWithValue("@OSName", txtOSName.Text.Trim());
                     cmd.Parameters.AddWithValue("@OSVersion", txtOSVersion.Text.Trim());
-                    cmd.Parameters.AddWithValue("@manufacturer", txtManufacturer.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Manufacturer", txtManufacturer.Text.Trim());
 
                     int rowsAffected = cmd.ExecuteNonQuery();
 

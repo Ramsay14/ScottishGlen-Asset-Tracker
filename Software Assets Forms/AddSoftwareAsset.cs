@@ -22,6 +22,11 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
             InitializeComponent();
         }
 
+        private void AddSoftwareAsset_Load(object sender, EventArgs e)
+        {
+            // Loads the software information when the form is loaded
+            LoadSoftwareInfo();
+        }
 
         // Holds the software information
         public string OSName { get; set; }
@@ -31,23 +36,25 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
 
 
         // Method to grab software information from the system
-        public AddSoftwareAsset LoadSoftwareInfo()
+        public void LoadSoftwareInfo()
         {
-            AddSoftwareAsset softwareInfo = new AddSoftwareAsset();
+            //AddSoftwareAsset softwareInfo = new AddSoftwareAsset();
 
             try
             {
+                const string query = @"
+                    SELECT Caption, Version, Manufacturer
+                    FROM Win32_OperatingSystem";
+
                 // Uses WMI to get OS information
-                using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(
-                    "SELECT OSName, OSVersion, Manufacturer " +
-                    "FROM Win32_ComputerSystem"))
+                using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
                 {
                     foreach (ManagementObject system in searcher.Get())
                     {
                         // Assigns the system information retrieved to the softwareInfo object
-                        softwareInfo.OSName = system["OSName"]?.ToString();
-                        softwareInfo.OSVersion = system["OSVersion"]?.ToString();
-                        softwareInfo.manufacturer = system["Manufacturer"]?.ToString();
+                        txtOSName.Text = system["Caption"].ToString();
+                        txtOSVersion.Text = system["Version"].ToString();
+                        txtManufacturer.Text = system["Manufacturer"].ToString();
                     }
                 }
             }
@@ -56,8 +63,6 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
             {
                 MessageBox.Show("Could not retrieve software information: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-            return softwareInfo;
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
@@ -74,14 +79,14 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                     // SQL query to insert new asset into the database
                     const string query =
                         "INSERT INTO AssetTrackingDB.SoftwareAssets (OSName, OSVersion, manufacturer) " +
-                        "VALUES (@OSName, @OSVersion, @Manufacturer)";
+                        "VALUES (@Caption, @Version, @Manufacturer)";
 
                     // Executes the SQL command to add the new software asset to the database
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         // Uses parameters to prevent SQL injection
-                        command.Parameters.AddWithValue("@OSName", txtSystemName.Text);
-                        command.Parameters.AddWithValue("@OSVersion", txtOSVersion.Text);
+                        command.Parameters.AddWithValue("@Caption", txtOSName.Text);
+                        command.Parameters.AddWithValue("@Version", txtOSVersion.Text);
                         command.Parameters.AddWithValue("@Manufacturer", txtManufacturer.Text);
                         command.ExecuteNonQuery();
                     }

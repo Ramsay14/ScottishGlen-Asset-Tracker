@@ -109,6 +109,7 @@
             // 
             this.txtManufacturer.Location = new System.Drawing.Point(462, 289);
             this.txtManufacturer.Name = "txtManufacturer";
+            this.txtManufacturer.ReadOnly = true;
             this.txtManufacturer.Size = new System.Drawing.Size(159, 20);
             this.txtManufacturer.TabIndex = 64;
             // 
@@ -116,6 +117,7 @@
             // 
             this.txtOSVersion.Location = new System.Drawing.Point(462, 228);
             this.txtOSVersion.Name = "txtOSVersion";
+            this.txtOSVersion.ReadOnly = true;
             this.txtOSVersion.Size = new System.Drawing.Size(159, 20);
             this.txtOSVersion.TabIndex = 63;
             // 
@@ -123,6 +125,7 @@
             // 
             this.txtOSName.Location = new System.Drawing.Point(462, 162);
             this.txtOSName.Name = "txtOSName";
+            this.txtOSName.ReadOnly = true;
             this.txtOSName.Size = new System.Drawing.Size(159, 20);
             this.txtOSName.TabIndex = 62;
             // 
@@ -152,6 +155,7 @@
             this.Controls.Add(this.navMenu1);
             this.Name = "AddSoftwareAsset";
             this.Text = "AddSoftwareAsset";
+            this.Load += new System.EventHandler(this.AddSoftwareAsset_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
