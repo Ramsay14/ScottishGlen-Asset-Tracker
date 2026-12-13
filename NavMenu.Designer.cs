@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             this.pnlNav = new System.Windows.Forms.Panel();
-            this.button6 = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnLogout = new System.Windows.Forms.Button();
+            this.btnVuln = new System.Windows.Forms.Button();
+            this.btnEmployees = new System.Windows.Forms.Button();
+            this.btnLink = new System.Windows.Forms.Button();
+            this.btnSoftware = new System.Windows.Forms.Button();
+            this.btnHardware = new System.Windows.Forms.Button();
             this.btnDashboard = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.pnlNav.SuspendLayout();
@@ -43,12 +43,12 @@
             // pnlNav
             // 
             this.pnlNav.BackColor = System.Drawing.Color.DarkSlateBlue;
-            this.pnlNav.Controls.Add(this.button6);
-            this.pnlNav.Controls.Add(this.button5);
-            this.pnlNav.Controls.Add(this.button4);
-            this.pnlNav.Controls.Add(this.button3);
-            this.pnlNav.Controls.Add(this.button2);
-            this.pnlNav.Controls.Add(this.button1);
+            this.pnlNav.Controls.Add(this.btnLogout);
+            this.pnlNav.Controls.Add(this.btnVuln);
+            this.pnlNav.Controls.Add(this.btnEmployees);
+            this.pnlNav.Controls.Add(this.btnLink);
+            this.pnlNav.Controls.Add(this.btnSoftware);
+            this.pnlNav.Controls.Add(this.btnHardware);
             this.pnlNav.Controls.Add(this.btnDashboard);
             this.pnlNav.Controls.Add(this.label1);
             this.pnlNav.Dock = System.Windows.Forms.DockStyle.Left;
@@ -58,83 +58,83 @@
             this.pnlNav.Size = new System.Drawing.Size(200, 500);
             this.pnlNav.TabIndex = 0;
             // 
-            // button6
+            // btnLogout
             // 
-            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button6.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button6.ForeColor = System.Drawing.Color.White;
-            this.button6.Location = new System.Drawing.Point(0, 244);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(200, 30);
-            this.button6.TabIndex = 7;
-            this.button6.Text = "Logout";
-            this.button6.UseVisualStyleBackColor = true;
-            this.button6.Click += new System.EventHandler(this.btnLogout_Click);
+            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogout.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLogout.ForeColor = System.Drawing.Color.White;
+            this.btnLogout.Location = new System.Drawing.Point(0, 244);
+            this.btnLogout.Name = "btnLogout";
+            this.btnLogout.Size = new System.Drawing.Size(200, 30);
+            this.btnLogout.TabIndex = 7;
+            this.btnLogout.Text = "Logout";
+            this.btnLogout.UseVisualStyleBackColor = true;
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
             // 
-            // button5
+            // btnVuln
             // 
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button5.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button5.ForeColor = System.Drawing.Color.White;
-            this.button5.Location = new System.Drawing.Point(0, 214);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(200, 30);
-            this.button5.TabIndex = 6;
-            this.button5.Text = "Vulnerabilities";
-            this.button5.UseVisualStyleBackColor = true;
-            this.button5.Click += new System.EventHandler(this.btnVulnerabilities_Click);
+            this.btnVuln.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVuln.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnVuln.ForeColor = System.Drawing.Color.White;
+            this.btnVuln.Location = new System.Drawing.Point(0, 214);
+            this.btnVuln.Name = "btnVuln";
+            this.btnVuln.Size = new System.Drawing.Size(200, 30);
+            this.btnVuln.TabIndex = 6;
+            this.btnVuln.Text = "Vulnerabilities";
+            this.btnVuln.UseVisualStyleBackColor = true;
+            this.btnVuln.Click += new System.EventHandler(this.btnVulnerabilities_Click);
             // 
-            // button4
+            // btnEmployees
             // 
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button4.ForeColor = System.Drawing.Color.White;
-            this.button4.Location = new System.Drawing.Point(0, 184);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(200, 30);
-            this.button4.TabIndex = 5;
-            this.button4.Text = "Employees";
-            this.button4.UseVisualStyleBackColor = true;
-            this.button4.Click += new System.EventHandler(this.btnEmployees_Click);
+            this.btnEmployees.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEmployees.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnEmployees.ForeColor = System.Drawing.Color.White;
+            this.btnEmployees.Location = new System.Drawing.Point(0, 184);
+            this.btnEmployees.Name = "btnEmployees";
+            this.btnEmployees.Size = new System.Drawing.Size(200, 30);
+            this.btnEmployees.TabIndex = 5;
+            this.btnEmployees.Text = "Employees";
+            this.btnEmployees.UseVisualStyleBackColor = true;
+            this.btnEmployees.Click += new System.EventHandler(this.btnEmployees_Click);
             // 
-            // button3
+            // btnLink
             // 
-            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button3.ForeColor = System.Drawing.Color.White;
-            this.button3.Location = new System.Drawing.Point(0, 154);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(200, 30);
-            this.button3.TabIndex = 4;
-            this.button3.Text = "Link Assets";
-            this.button3.UseVisualStyleBackColor = true;
-            this.button3.Click += new System.EventHandler(this.btnLinkAssets_Click);
+            this.btnLink.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLink.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLink.ForeColor = System.Drawing.Color.White;
+            this.btnLink.Location = new System.Drawing.Point(0, 154);
+            this.btnLink.Name = "btnLink";
+            this.btnLink.Size = new System.Drawing.Size(200, 30);
+            this.btnLink.TabIndex = 4;
+            this.btnLink.Text = "Link Assets";
+            this.btnLink.UseVisualStyleBackColor = true;
+            this.btnLink.Click += new System.EventHandler(this.btnLinkAssets_Click);
             // 
-            // button2
+            // btnSoftware
             // 
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button2.ForeColor = System.Drawing.Color.White;
-            this.button2.Location = new System.Drawing.Point(0, 124);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(200, 30);
-            this.button2.TabIndex = 3;
-            this.button2.Text = "Software Assets";
-            this.button2.UseVisualStyleBackColor = true;
-            this.button2.Click += new System.EventHandler(this.btnSoftwareAssets_Click);
+            this.btnSoftware.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSoftware.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSoftware.ForeColor = System.Drawing.Color.White;
+            this.btnSoftware.Location = new System.Drawing.Point(0, 124);
+            this.btnSoftware.Name = "btnSoftware";
+            this.btnSoftware.Size = new System.Drawing.Size(200, 30);
+            this.btnSoftware.TabIndex = 3;
+            this.btnSoftware.Text = "Software Assets";
+            this.btnSoftware.UseVisualStyleBackColor = true;
+            this.btnSoftware.Click += new System.EventHandler(this.btnSoftwareAssets_Click);
             // 
-            // button1
+            // btnHardware
             // 
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(0, 94);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(200, 30);
-            this.button1.TabIndex = 2;
-            this.button1.Text = "Hardware Assets";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.btnHardwareAssets_Click);
+            this.btnHardware.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHardware.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnHardware.ForeColor = System.Drawing.Color.White;
+            this.btnHardware.Location = new System.Drawing.Point(0, 94);
+            this.btnHardware.Name = "btnHardware";
+            this.btnHardware.Size = new System.Drawing.Size(200, 30);
+            this.btnHardware.TabIndex = 2;
+            this.btnHardware.Text = "Hardware Assets";
+            this.btnHardware.UseVisualStyleBackColor = true;
+            this.btnHardware.Click += new System.EventHandler(this.btnHardwareAssets_Click);
             // 
             // btnDashboard
             // 
@@ -179,11 +179,11 @@
         private System.Windows.Forms.Panel pnlNav;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnDashboard;
-        private System.Windows.Forms.Button button6;
-        private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnLogout;
+        private System.Windows.Forms.Button btnVuln;
+        private System.Windows.Forms.Button btnEmployees;
+        private System.Windows.Forms.Button btnLink;
+        private System.Windows.Forms.Button btnSoftware;
+        private System.Windows.Forms.Button btnHardware;
     }
 }

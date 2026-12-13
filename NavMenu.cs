@@ -15,7 +15,51 @@ namespace ScottishGlen_Asset_Tracker
         public NavMenu()
         {
             InitializeComponent();
+            this.Load += NavMenuLoad; // Applies permissions when loaded
         }
+
+        //
+        private void NavMenuLoad(object sender, EventArgs e)
+        {
+            // Stops permissions from affecting the designer
+            if (this.DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime)
+            {
+                return;
+            }
+
+            Permissions();
+        }
+
+        // Displays nav options based on the users role
+        private void Permissions()
+        {
+            // Checks if user is an ITAdmin
+            bool admin = Session.Admin;
+
+            // Nav options for all users
+            btnDashboard.Visible = Session.LoggedIn;
+            btnHardware.Visible = Session.LoggedIn;
+            btnSoftware.Visible = Session.LoggedIn;
+            btnLogout.Visible = Session.LoggedIn;
+
+            // Nav options only available for admins
+            btnLink.Visible = admin;
+            btnEmployees.Visible = admin;
+            btnVuln.Visible = admin;
+        }
+
+
+        // Checks if user has admin permissions
+        private bool AdminNeeded()
+        {
+            if (!Session.Admin)
+            {
+                MessageBox.Show("Access denied. You do not have the required permissions to access this feature.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
+        }
+
 
         // Method to navigate to a new form and hide the current form
         private void NavigateTo(Form newForm)
@@ -47,6 +91,11 @@ namespace ScottishGlen_Asset_Tracker
 
         private void btnHardwareAssets_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             Form currentForm = this.FindForm();
 
             if (currentForm is Hardware_Assets_Forms.AddHardwareAsset)
@@ -60,6 +109,11 @@ namespace ScottishGlen_Asset_Tracker
 
         private void btnSoftwareAssets_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             Form currentForm = this.FindForm();
 
             if (currentForm is Software_Assets_Forms.SoftwareAssets)
@@ -73,6 +127,11 @@ namespace ScottishGlen_Asset_Tracker
 
         private void btnLinkAssets_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded()) 
+            { 
+                return; 
+            }
+
             Form currentForm = this.FindForm();
 
             if (currentForm is LinkAssets)
@@ -86,6 +145,11 @@ namespace ScottishGlen_Asset_Tracker
 
         private void btnEmployees_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             Form currentForm = this.FindForm();
 
             if (currentForm is Employees)
@@ -99,6 +163,11 @@ namespace ScottishGlen_Asset_Tracker
 
         private void btnVulnerabilities_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             Form currentForm = this.FindForm();
 
             if (currentForm is Vulnerabilities)
