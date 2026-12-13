@@ -187,18 +187,18 @@ namespace ScottishGlen_Asset_Tracker
             catch (SqlException ex)
             {
                 // Checks if account already exists
-                if (ex.Number == 2601 || ex.Number == 2677)
+                if (ex.Number == 2601 || ex.Number == 2627)
                 {
                     MessageBox.Show("An account already exists for this employee or email address. ", "Invalid Details", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
                 {
-                    MessageBox.Show("A database error occured while creating youe account.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("A database error occured while creating your account.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             catch (Exception)
             {
-                MessageBox.Show("An unexpected error occured while creating youe account.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("An unexpected error occured while creating your account.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
