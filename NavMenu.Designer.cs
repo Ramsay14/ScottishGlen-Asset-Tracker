@@ -42,6 +42,8 @@
             // 
             // pnlNav
             // 
+            this.pnlNav.AutoSize = true;
+            this.pnlNav.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.pnlNav.BackColor = System.Drawing.Color.DarkSlateBlue;
             this.pnlNav.Controls.Add(this.btnLogout);
             this.pnlNav.Controls.Add(this.btnVuln);
@@ -55,7 +57,7 @@
             this.pnlNav.ForeColor = System.Drawing.Color.DarkSlateBlue;
             this.pnlNav.Location = new System.Drawing.Point(0, 0);
             this.pnlNav.Name = "pnlNav";
-            this.pnlNav.Size = new System.Drawing.Size(200, 500);
+            this.pnlNav.Size = new System.Drawing.Size(203, 500);
             this.pnlNav.TabIndex = 0;
             // 
             // btnLogout
@@ -171,6 +173,7 @@
             this.pnlNav.ResumeLayout(false);
             this.pnlNav.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 

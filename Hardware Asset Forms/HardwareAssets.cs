@@ -23,7 +23,40 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
         // Loads the hardware assets when the form is loaded
         private void StartHardwareAssets(object sender, EventArgs e)
         {
+            // Checks if the user is logged in before allowing access
+            if (!Session.LoggedIn) 
+            {
+                MessageBox.Show("Access denied. You must be logged in to access hardware assets.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close();
+                return;
+            }
+
+            Permissions();
             LoadHardwareAssets();
+        }
+
+
+        // Sets controls based on user roles
+        private void Permissions()
+        {
+            // Only an admin can see and access these elements
+            bool admin = Session.Admin;
+
+            btnAdd.Visible = admin;
+            btnEdit.Visible = admin;
+            btnDelete.Visible = admin;
+        }
+
+
+        // Checks if user has admin permissions
+        private bool AdminNeeded()
+        {
+            if (!Session.Admin)
+            {
+                MessageBox.Show("Access denied. You do not have the required permissions to manage hardware assets.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
         }
 
 
@@ -54,19 +87,24 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
                             Employees.firstName + ' ' + Employees.lastName AS [Assigned To]
                     FROM AssetTrackingDB.HardwareAssets
                     INNER JOIN AssetTrackingDB.Employees ON HardwareAssets.employeeID = Employees.employeeID
-                    WHERE 
-                        HardwareAssets.systemName LIKE @SearchTerm OR
+                    WHERE
+                        (@Admin = 1 OR HardwareAssets.employeeID = @EmployeeID)
+                        AND
+                        (HardwareAssets.systemName LIKE @SearchTerm OR
                         HardwareAssets.manufacturer LIKE @SearchTerm OR
                         HardwareAssets.model LIKE @SearchTerm OR
                         HardwareAssets.hardwareType LIKE @SearchTerm OR
                         HardwareAssets.IPAddress LIKE @SearchTerm OR
-                        Employees.firstName + ' ' + Employees.lastName LIKE @SearchTerm 
+                        Employees.firstName + ' ' + Employees.lastName LIKE @SearchTerm) 
                     ORDER BY HardwareAssets.hardwareAssetID;";
 
                     using (SqlCommand cmd = new SqlCommand(query, connection))
                     {
                         // Uses parameter to prevent SQL injection
                         cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchTerm.Trim() + "%");
+                        // Passes the users role and employee ID
+                        cmd.Parameters.Add("@Admin", SqlDbType.Bit).Value = Session.Admin;
+                        cmd.Parameters.Add("@EmployeeID", SqlDbType.Bit).Value = Session.EmployeeID;
 
                         // Fills the DataGridView with the hardware assets data
                         using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
@@ -111,6 +149,11 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
         // Event handler to open the AddHardwareAsset form
         private void btnAdd_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             AddHardwareAsset addAsset = new AddHardwareAsset();
             addAsset.Show();
         }
@@ -119,6 +162,11 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
         // Event handler to open the EditHardwareAsset form
         private void btnEdit_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             // Checks if a row has been selected
             if (dgvHardwareAssets.SelectedRows.Count == 0)
             {
@@ -138,6 +186,11 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
         // Event handler to delete the selected hardware asset
         private void btnDelete_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             // Checks if a row has been selected
             if (dgvHardwareAssets.SelectedRows.Count == 0)
             {
@@ -194,6 +247,7 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
                             // Checks if the asset was found and deleted
                             if (rowsAffected != 1)
                             {
+                                transaction.Rollback();
                                 MessageBox.Show("This asset could not be found.", "Deletion Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             }
                         }

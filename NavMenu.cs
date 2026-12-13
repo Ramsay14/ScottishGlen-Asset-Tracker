@@ -91,20 +91,34 @@ namespace ScottishGlen_Asset_Tracker
 
         private void btnHardwareAssets_Click(object sender, EventArgs e)
         {
-            if (!AdminNeeded())
+            if (!Session.LoggedIn)
             {
                 return;
             }
 
             Form currentForm = this.FindForm();
 
-            if (currentForm is Hardware_Assets_Forms.AddHardwareAsset)
+            // Navigates admins to the hardware asset page
+            if (Session.Admin) 
             {
-                return; // Already on the HardwareAssets form, do nothing
-            }
+                if (currentForm is Hardware_Assets_Forms.AddHardwareAsset)
+                {
+                    return; // Already on the HardwareAssets form, do nothing
+                }
 
-            // Navigate to the HardwareAssets form
-            NavigateTo(new Hardware_Assets_Forms.AddHardwareAsset());
+                // Navigate to the HardwareAssets form
+                NavigateTo(new Hardware_Assets_Forms.AddHardwareAsset());
+            }
+            else
+            {
+                if (currentForm is Hardware_Assets_Forms.AddHardwareAsset)
+                {
+                    return; // Already on the HardwareAssets form, do nothing
+                }
+
+                // Navigate employees to the their version of the HardwareAssets form
+                NavigateTo(new Hardware_Assets_Forms.AddHardwareAsset());
+            }
         }
 
         private void btnSoftwareAssets_Click(object sender, EventArgs e)
