@@ -16,7 +16,22 @@ namespace ScottishGlen_Asset_Tracker
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new CreateAccount());
+
+            // Clears session before application starts
+            Session.ClearSession();
+
+            // Shows the login form before the dashboard
+            using (Login login = new Login()) 
+            {
+                // Opens the dashboard if the user has logged in successfully
+                if (login.ShowDialog() == DialogResult.OK && Session.LoggedIn)
+                {
+                    Application.Run(new CreateAccount());
+                }
+            }
+
+            // Clears session after exiting application
+            Session.ClearSession();
         }
     }
 }

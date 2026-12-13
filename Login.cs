@@ -54,7 +54,7 @@ namespace ScottishGlen_Asset_Tracker
                     connection.Open();
 
                     // SQL query to get users account
-                    const string query =@"
+                    const string query = @"
                         SELECT (userID, employeeID, email, passwordHash, userRole)
                         FROM AssetTrackingDB.UserAccounts
                         WHERE email = @Email";
@@ -72,46 +72,60 @@ namespace ScottishGlen_Asset_Tracker
                                 return;
                             }
 
-                            string storedHash = reader["passwordHash"].ToString();
-                            bool passwordValid = PasswordHash.VerifyPassword(password, storedHash);
+                            string storedHash = reader["passwordHash"].ToString(); // Retrieves the store password hash
+                            bool passwordValid = PasswordHash.VerifyPassword(password, storedHash); // Checks entered password to the hash
 
+                            // Denies access if password is wrong
                             if (!passwordValid)
                             {
                                 ShowLoginError();
                                 return;
                             }
 
+                            // Retrieves user details
                             int userID = Convert.ToInt32(reader["userID"]);
                             int employeeID = Convert.ToInt32(reader["employeeID"]);
                             string accountEmail = reader["email"].ToString();
                             string userRole = reader["userRole"].ToString();
 
-                            if (userRole != "ITAdmin" &&  userRole != "Employee")
+                            // Checks that the user admin role is nothing other than ITAdmin or Employee
+                            if (userRole != "ITAdmin" && userRole != "Employee")
                             {
                                 ShowLoginError();
                                 return;
                             }
 
-                            AppSession.StartSession(userID, employeeID, accountEmail, userRole);
+                            // Passes on user details and starts session
+                            Session.StartSession(userID, employeeID, accountEmail, userRole);
                         }
                     }
                 }
-
                 txtPassword.Clear();
-                this.DialogResult = DialogResult.OK;
+                this.DialogResult = DialogResult.OK; // Displays text box to confirm successful login
                 this.Close();
             }
             catch (Exception)
             {
-                AppSession.ClearSession();
+                // Clears the session
+                Session.ClearSession();
                 MessageBox.Show("An error occured when logging in.", "Login Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
 
+        // Method for a login failure message
+        private void ShowLoginError()
+        {
+            MessageBox.Show("Invalid email address or password.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+            txtPassword.Clear();
+            txtPassword.Focus(); // Highlights password field
+        }
+
         private void btnExit_Click(object sender, EventArgs e)
         {
-
+            this.DialogResult = DialogResult.Cancel; this.DialogResult = DialogResult.OK; // Displays text box to confirm exit from login
+            this.Close();
         }
 
         
