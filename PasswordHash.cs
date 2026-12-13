@@ -50,7 +50,7 @@ namespace ScottishGlen_Asset_Tracker
                 string[] parts = storedHash.Split('$');
 
                 // Checks the hash format
-                if (parts.Length != 4 || parts[0] != "PBKDF2$")
+                if (parts.Length != 4 || parts[0] != "PBKDF2")
                 {
                     return false;
                 }
@@ -61,7 +61,7 @@ namespace ScottishGlen_Asset_Tracker
                 byte[] expectedHash = Convert.FromBase64String(parts[3]);
 
                 // Validates the information before verification
-                if (Iterations < 10000 || Iterations > 1000000 || salt.Length != SaltSize || expectedHash.Length != HashSize)
+                if (iterations < 10000 || iterations > 1000000 || salt.Length != SaltSize || expectedHash.Length != HashSize)
                 {
                     return false;
                 }

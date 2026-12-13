@@ -34,15 +34,6 @@ namespace ScottishGlen_Asset_Tracker
                 MessageBox.Show("Please enter your email address and password.");
                 return;
             }
-            else if (string.IsNullOrWhiteSpace(email)) {
-                MessageBox.Show("Please enter your email address.");
-                return;
-            }
-            else if (string.IsNullOrWhiteSpace(password))
-            {
-                MessageBox.Show("Please enter your password.");
-                return;
-            }
 
             try
             {
@@ -55,7 +46,7 @@ namespace ScottishGlen_Asset_Tracker
 
                     // SQL query to get users account
                     const string query = @"
-                        SELECT (userID, employeeID, email, passwordHash, userRole)
+                        SELECT userID, employeeID, email, passwordHash, userRole
                         FROM AssetTrackingDB.UserAccounts
                         WHERE email = @Email";
 
