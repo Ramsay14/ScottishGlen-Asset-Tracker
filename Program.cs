@@ -16,7 +16,7 @@ namespace ScottishGlen_Asset_Tracker
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Software_Assets_Forms.SoftwareAssets());
+            Application.Run(new CreateAccount());
         }
     }
 }
