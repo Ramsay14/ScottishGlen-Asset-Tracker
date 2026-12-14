@@ -30,25 +30,37 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
         public string IPAddress { get; set; }
 
 
-        // Method to grab hardware information from the system
-        public AddHardwareAsset LoadHardwareInfo()
+        // Checks if user has admin permissions
+        private bool AdminNeeded()
         {
-            AddHardwareAsset hardwareInfo = new AddHardwareAsset();
+            if (!Session.Admin)
+            {
+                MessageBox.Show("Access denied. You do not have the required permissions to manage hardware assets.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
+        }
 
+
+        // Method to grab hardware information from the system
+        public void LoadHardwareInfo()
+        {   
             try
             {
+                const string query = @"
+                    SELECT Name, Manufacturer, Model, SystemType
+                    FROM Win32_ComputerSystem";
+
                 // Uses WMI to get system information
-                using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(
-                    "SELECT Name, Manufacturer, Model, SystemType " +
-                    "FROM Win32_ComputerSystem"))
+                using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
                 {
                     foreach (ManagementObject system in searcher.Get())
                     {
-                        // Assigns the system information retrieved to the hardwareInfo object
-                        hardwareInfo.systemName = system["Name"]?.ToString();
-                        hardwareInfo.manufacturer = system["Manufacturer"]?.ToString();
-                        hardwareInfo.model = system["Model"]?.ToString();
-                        hardwareInfo.hardwareType = system["SystemType"]?.ToString();
+                        // Assigns the system information retrieved to the fields
+                        txtSystemName.Text = system["Name"].ToString();
+                        txtManufacturer.Text = system["Manufacturer"].ToString();
+                        txtModel.Text = system["Model"].ToString();
+                        txtHardwareType.Text = system["SystemType"].ToString();
                     }
                 }
 
@@ -61,12 +73,12 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
                         {
                             if (ip.Address.AddressFamily == AddressFamily.InterNetwork)
                             {
-                                hardwareInfo.IPAddress = ip.Address.ToString();
+                                txtIPAddress.Text = ip.Address.ToString();
                                 break;
                             }
                         }
 
-                        if (!string.IsNullOrEmpty(hardwareInfo.IPAddress))
+                        if (!string.IsNullOrEmpty(txtIPAddress.Text))
                         {
                             break;
                         }
@@ -78,14 +90,17 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
             {
                 MessageBox.Show("Could not retrieve hardware information: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-            return hardwareInfo;
         }
 
 
         // Method to load employee details into ComboBox
         private void LoadEmployeeList()
         {
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             try
             {
                 const string connectionString =
@@ -96,10 +111,10 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
                     connection.Open();
 
                     // SQL query to grab employee details
-                    const string query =
-                        "SELECT employeeID, firstName + ' ' + lastName AS fullName " +
-                        "FROM AssetTrackingDB.Employees " +
-                        "ORDER BY lastName, firstName";
+                    const string query =@"
+                        SELECT employeeID, firstName + ' ' + lastName AS fullName
+                        FROM AssetTrackingDB.Employees
+                        ORDER BY lastName, firstName";
 
                     // Inputs employee details into the ComboBox 
                     using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
@@ -124,15 +139,14 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
         // Event handler for the form load event
         private void AddAsset_Load(object sender, EventArgs e)
         {
-            // Loads the hardware info into the form
-            AddHardwareAsset systemInfo = LoadHardwareInfo();
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
 
-            txtSystemName.Text = systemInfo.systemName;
-            txtManufacturer.Text = systemInfo.manufacturer;
-            txtModel.Text = systemInfo.model;
-            txtHardwareType.Text = systemInfo.hardwareType;
-            txtIPAddress.Text = systemInfo.IPAddress;
-
+            // Loads the hardware information when the form is loaded
+            LoadHardwareInfo();
             // Runs the method to load the employee list into the ComboBox
             LoadEmployeeList();
         }
@@ -141,6 +155,11 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
         // Event handler for the Add button click event
         private void btnAdd_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             // Checks if an employee has been selected
             if (cmbEmployee.SelectedIndex == -1)
             {
@@ -158,27 +177,34 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
                     connection.Open();
 
                     // SQL query to insert new asset into the database
-                    const string query =
-                        "INSERT INTO AssetTrackingDB.HardwareAssets (systemName, manufacturer, model, hardwareType, IPAddress, purchaseDate, notes, employeeID) " +
-                        "VALUES (@SystemName, @Manufacturer, @Model, @HardwareType, @IPAddress, @PurchaseDate, @AdditionalNotes, @EmployeeID)";
+                    const string query = @"
+                        INSERT INTO AssetTrackingDB.HardwareAssets (systemName, manufacturer, model, hardwareType, IPAddress, purchaseDate, notes, employeeID)
+                        VALUES (@SystemName, @Manufacturer, @Model, @HardwareType, @IPAddress, @PurchaseDate, @AdditionalNotes, @EmployeeID)";
 
                     // Executes the SQL command to add the new hardware asset to the database
-                    using (SqlCommand command = new SqlCommand(query, connection))
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
                     {
                         // Uses parameters to prevent SQL injection
-                        command.Parameters.AddWithValue("@SystemName", txtSystemName.Text);
-                        command.Parameters.AddWithValue("@Manufacturer", txtManufacturer.Text);
-                        command.Parameters.AddWithValue("@Model", txtModel.Text);
-                        command.Parameters.AddWithValue("@HardwareType", txtHardwareType.Text);
-                        command.Parameters.AddWithValue("@IPAddress", txtIPAddress.Text);
-                        command.Parameters.AddWithValue("@PurchaseDate", txtPurchaseDate.Text);
-                        command.Parameters.AddWithValue("@AdditionalNotes", txtAdditionalNotes.Text);
-                        command.Parameters.AddWithValue("@EmployeeID", cmbEmployee.SelectedValue);
-                        command.ExecuteNonQuery();
-                    }
+                        cmd.Parameters.AddWithValue("@SystemName", txtSystemName.Text);
+                        cmd.Parameters.AddWithValue("@Manufacturer", txtManufacturer.Text);
+                        cmd.Parameters.AddWithValue("@Model", txtModel.Text);
+                        cmd.Parameters.AddWithValue("@HardwareType", txtHardwareType.Text);
+                        cmd.Parameters.AddWithValue("@IPAddress", txtIPAddress.Text);
+                        cmd.Parameters.AddWithValue("@PurchaseDate", txtPurchaseDate.Text);
+                        cmd.Parameters.AddWithValue("@AdditionalNotes", txtAdditionalNotes.Text);
+                        cmd.Parameters.Add("@EmployeeID", SqlDbType.Int).Value = Convert.ToInt32(cmbEmployee.SelectedValue);
+                        int rowsAffected = cmd.ExecuteNonQuery();
 
-                    MessageBox.Show("Asset added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    this.Close();
+                        if (rowsAffected > 0)
+                        {
+                            MessageBox.Show("Hardware asset added successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            this.Close();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Hardware asset could not be added.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        }
+                    }
                 }
             }
             catch (Exception ex)

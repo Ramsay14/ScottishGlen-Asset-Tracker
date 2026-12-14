@@ -62,6 +62,13 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
         // Method to load the hardware assets from the database
         private void LoadHardwareAssets(string searchTerm = "")
         {
+            // If user is not logged in, no data will be displayed in the data grid view
+            if (!Session.LoggedIn)
+            {
+                dgvHardwareAssets.DataSource = null;
+                return;
+            }
+
             try
             {
                 // Connection string to connect to the SQL Server database
@@ -72,7 +79,7 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
                 {
                     connection.Open();
 
-                    // SQL query to grab hardware assets and employee assigned to each asset
+                    // SQL query to grab hardware assets and employee using search terms and user roles
                     const string query = @" 
                         SELECT  
                             HardwareAssets.hardwareAssetID AS [Asset ID],
@@ -169,7 +176,7 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
             // Checks if a row has been selected
             if (dgvHardwareAssets.SelectedRows.Count == 0)
             {
-                MessageBox.Show("No asset selected. Please select an asset to edit.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("No asset selected. Please select an hardware asset to edit.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

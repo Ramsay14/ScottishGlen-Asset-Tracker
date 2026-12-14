@@ -22,8 +22,25 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
             InitializeComponent();
         }
 
+        // Checks if user has admin permissions
+        private bool AdminNeeded()
+        {
+            if (!Session.Admin)
+            {
+                MessageBox.Show("Access denied. You do not have the required permissions to manage software assets.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
+        }
+
         private void AddSoftwareAsset_Load(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
+
             // Loads the software information when the form is loaded
             LoadSoftwareInfo();
         }
@@ -38,8 +55,6 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
         // Method to grab software information from the system
         public void LoadSoftwareInfo()
         {
-            //AddSoftwareAsset softwareInfo = new AddSoftwareAsset();
-
             try
             {
                 const string query = @"
@@ -51,7 +66,7 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                 {
                     foreach (ManagementObject system in searcher.Get())
                     {
-                        // Assigns the system information retrieved to the softwareInfo object
+                        // Assigns the system information retrieved to the fields
                         txtOSName.Text = system["Caption"].ToString();
                         txtOSVersion.Text = system["Version"].ToString();
                         txtManufacturer.Text = system["Manufacturer"].ToString();
@@ -67,6 +82,12 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
+
             try
             {
                 const string connectionString =
@@ -77,22 +98,29 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                     connection.Open();
 
                     // SQL query to insert new asset into the database
-                    const string query =
-                        "INSERT INTO AssetTrackingDB.SoftwareAssets (OSName, OSVersion, manufacturer) " +
-                        "VALUES (@Caption, @Version, @Manufacturer)";
+                    const string query =@"
+                        INSERT INTO AssetTrackingDB.SoftwareAssets (OSName, OSVersion, manufacturer)
+                        VALUES (@Caption, @Version, @Manufacturer)";
 
                     // Executes the SQL command to add the new software asset to the database
-                    using (SqlCommand command = new SqlCommand(query, connection))
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
                     {
                         // Uses parameters to prevent SQL injection
-                        command.Parameters.AddWithValue("@Caption", txtOSName.Text);
-                        command.Parameters.AddWithValue("@Version", txtOSVersion.Text);
-                        command.Parameters.AddWithValue("@Manufacturer", txtManufacturer.Text);
-                        command.ExecuteNonQuery();
-                    }
+                        cmd.Parameters.AddWithValue("@Caption", txtOSName.Text);
+                        cmd.Parameters.AddWithValue("@Version", txtOSVersion.Text);
+                        cmd.Parameters.AddWithValue("@Manufacturer", txtManufacturer.Text);
+                        int rowsAffected = cmd.ExecuteNonQuery();
 
-                    MessageBox.Show("Asset added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    this.Close();
+                        if (rowsAffected > 0)
+                        {
+                            MessageBox.Show("Software asset added successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            this.Close();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Software asset could not be added.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -103,7 +131,7 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
 
 
         private void btnCancel_Click(object sender, EventArgs e)
-        { 
+        {
             MessageBox.Show("Asset addition cancelled.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
             this.Close();
         }  

@@ -16,5 +16,16 @@ namespace ScottishGlen_Asset_Tracker
         {
             InitializeComponent();
         }
+
+        private void Dashboard_Load(object sender, EventArgs e)
+        {
+            // Checks if the user is logged in before allowing access
+            if (!Session.LoggedIn)
+            {
+                MessageBox.Show("Access denied. You must be logged in to access the Dashboard.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close();
+                return;
+            }
+        }
     }
 }

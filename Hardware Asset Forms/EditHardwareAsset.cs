@@ -19,13 +19,31 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
             hardwareAssetID = assetID;
         }
 
+
         // Variable to store asset ID being edited
         private int hardwareAssetID;
+
+
+        // Checks if user has admin permissions
+        private bool AdminNeeded()
+        {
+            if (!Session.Admin)
+            {
+                MessageBox.Show("Access denied. You do not have the required permissions to manage hardware assets.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
+        }
 
 
         // Event handler for the form load event
         private void EditHardwareAsset_Load(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             LoadEmployees();
             LoadHardwareAsset();
         }
@@ -33,6 +51,11 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
         // Method to load the hardware asset details into the form fields
         private void LoadHardwareAsset()
         {
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             try
             {
                 // Connection string to connect to the SQL Server database
@@ -94,6 +117,11 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
         // Method to load the list of employees
         private void LoadEmployees()
         {
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             try
             {
                 // Connection string to connect to the SQL Server database
@@ -127,6 +155,7 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
             catch (SqlException ex)
             {
                 MessageBox.Show("Could not retrieve employees from the database: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
             }
         }
 
@@ -134,6 +163,12 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
         // Event handler for the Save button click event
         private void btnSave_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
+
             // Checks if all required fields are filled
             if (string.IsNullOrWhiteSpace(txtSystemName.Text) || string.IsNullOrWhiteSpace(txtManufacturer.Text) || string.IsNullOrWhiteSpace(txtModel.Text)
                 || string.IsNullOrWhiteSpace(txtHardwareType.Text) || string.IsNullOrWhiteSpace(txtIPAddress.Text) || string.IsNullOrWhiteSpace(txtPurchaseDate.Text))
@@ -176,8 +211,8 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
                         cmd.Parameters.AddWithValue("@IPAddress", txtIPAddress.Text.Trim());
                         cmd.Parameters.AddWithValue("@purchaseDate", txtPurchaseDate.Text.Trim());
                         cmd.Parameters.AddWithValue("@notes", string.IsNullOrWhiteSpace(txtAdditionalNotes.Text) ? (object)DBNull.Value : txtAdditionalNotes.Text.Trim()); // Allows null values for notes
-                        cmd.Parameters.AddWithValue("@employeeID", cmbEmployee.SelectedValue);
-                        cmd.Parameters.AddWithValue("@hardwareAssetID", hardwareAssetID);
+                        cmd.Parameters.Add("@employeeID", SqlDbType.Int).Value = Convert.ToInt32(cmbEmployee.SelectedValue);
+                        cmd.Parameters.Add("@hardwareAssetID",SqlDbType.Int).Value = hardwareAssetID;
 
                         int rowsAffected = cmd.ExecuteNonQuery();
 
@@ -195,7 +230,7 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
             }
             catch (SqlException ex)
             {
-                MessageBox.Show("Could not retrieve employees from the database: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Could not update the hardware asset: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

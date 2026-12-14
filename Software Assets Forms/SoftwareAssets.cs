@@ -25,7 +25,7 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
             // Checks if the user is logged in before allowing access
             if (!Session.LoggedIn)
             {
-                MessageBox.Show("Access denied. You must be logged in to access hardware assets.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Access denied. You must be logged in to access software assets.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 this.Close();
                 return;
             }
@@ -52,7 +52,7 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
         {
             if (!Session.Admin)
             {
-                MessageBox.Show("Access denied. You do not have the required permissions to manage hardware assets.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Access denied. You do not have the required permissions to manage software assets.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
             return true;
@@ -62,7 +62,7 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
         // Method to load the software assets from the database
         private void LoadSoftwareAssets(string searchTerm = "")
         {
-            // If user is not logged in, not data will be displayed in the data grid view
+            // If user is not logged in, no data will be displayed in the data grid view
             if (!Session.LoggedIn)
             {
                 dgvSoftwareAssets.DataSource = null;
@@ -113,6 +113,7 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                     {
                         // Uses parameter to prevent SQL injection
                         cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchTerm.Trim() + "%");
+                        // Passes the users role and employee ID
                         cmd.Parameters.Add("@Admin", SqlDbType.Bit).Value = Session.Admin;
                         cmd.Parameters.Add("@EmployeeID", SqlDbType.Int).Value = Session.EmployeeID;
 
@@ -178,7 +179,7 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
             // Checks if a row has been selected
             if (dgvSoftwareAssets.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Please select a software asset to edit.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("No asset selected. Please select a software asset to edit.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
