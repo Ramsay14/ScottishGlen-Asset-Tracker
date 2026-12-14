@@ -179,13 +179,13 @@ namespace ScottishGlen_Asset_Tracker
 
             Form currentForm = this.FindForm();
 
-            if (currentForm is Employees)
+            if (currentForm is Employee_Forms.Employees)
             {
                 return; // Already on the Employees form, do nothing
             }
 
             // Navigate to the Employees form
-            NavigateTo(new Employees());
+            NavigateTo(new Employee_Forms.Employees());
         }
 
         private void btnVulnerabilities_Click(object sender, EventArgs e)

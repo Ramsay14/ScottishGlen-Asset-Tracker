@@ -67,7 +67,6 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
                         FROM AssetTrackingDB.Departments      
                         ORDER BY departmentName;";
 
-
                     using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
                     {
                         DataTable departments = new DataTable();
