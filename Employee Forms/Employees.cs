@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ScottishGlen_Asset_Tracker.Hardware_Assets_Forms;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -128,7 +129,13 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
         
         private void btnAdd_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                return;
+            }
 
+            AddEmployee addEmployee = new AddEmployee();
+            addEmployee.Show();
         }
 
 

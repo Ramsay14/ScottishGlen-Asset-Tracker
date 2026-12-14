@@ -178,5 +178,11 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
                 }
             }
         }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            this.DialogResult = DialogResult.Cancel;
+            this.Close();
+        }
     }
 }
