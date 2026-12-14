@@ -226,10 +226,6 @@ namespace ScottishGlen_Asset_Tracker
                     MessageBox.Show("A database error occured while creating your account.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-            catch (Exception)
-            {
-                MessageBox.Show("An unexpected error occured while creating your account.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
         }
 
 
