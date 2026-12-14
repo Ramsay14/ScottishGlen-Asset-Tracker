@@ -76,16 +76,18 @@ namespace ScottishGlen_Asset_Tracker
 
 
                     // Retrieves employees from database
-                    SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
-                    DataTable employees = new DataTable();
-                    adapter.Fill(employees);
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
+                    {
+                        DataTable employees = new DataTable();
+                        adapter.Fill(employees);
 
-                    // Displays employee names
-                    cmbEmployee.DataSource = employees;
-                    cmbEmployee.DisplayMember = "Name";
-                    cmbEmployee.ValueMember = "employeeID";
+                        // Displays employee names
+                        cmbEmployee.DataSource = employees;
+                        cmbEmployee.DisplayMember = "Name";
+                        cmbEmployee.ValueMember = "employeeID";
 
-                    cmbEmployee.SelectedIndex = -1;
+                        cmbEmployee.SelectedIndex = -1;
+                    }
                 }
             }
             catch (SqlException ex)
@@ -199,18 +201,17 @@ namespace ScottishGlen_Asset_Tracker
                         cmd.Parameters.Add("@UserRole", SqlDbType.VarChar, 10).Value = role;
 
                         // Executes the query
-                        cmd.ExecuteNonQuery();
+                        int rowsAffected = cmd.ExecuteNonQuery();
+
+                        if (rowsAffected != 1)
+                        {
+                            MessageBox.Show("The account could not be created.", "Account Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            return;
+                        }
                     }
 
                     MessageBox.Show("Account created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     this.Close();
-
-                    // Clears input fields
-                    txtEmail.Clear();
-                    txtPassword.Clear();
-                    txtConfirm.Clear();
-                    cmbEmployee.SelectedIndex = -1;
-                    cmbRole.SelectedIndex = -1;
                 }
             }
             catch (SqlException ex)

@@ -224,14 +224,21 @@ namespace ScottishGlen_Asset_Tracker
                     // SQL query to insert a new asset link into the database
                     const string query = @"
                         INSERT INTO AssetTrackingDB.AssetLinks (hardwareAssetID, softwareAssetID)
-                        VALUES (@hardwareAssetID, @softwareAssetID);"; 
+                        VALUES (@hardwareAssetID, @softwareAssetID);";
 
                     using (SqlCommand cmd = new SqlCommand(query, connection))
                     {
                         // Parameters were added to the SQL command to prevent SQL injection
-                        cmd.Parameters.AddWithValue("@hardwareAssetID", hardwareID);
-                        cmd.Parameters.AddWithValue("@softwareAssetID", softwareID);
-                        cmd.ExecuteNonQuery();
+                        cmd.Parameters.Add("@hardwareAssetID", SqlDbType.Int).Value = hardwareID;
+                        cmd.Parameters.Add("@softwareAssetID", SqlDbType.Int).Value = softwareID;
+
+                        int rowsAffected = cmd.ExecuteNonQuery();
+
+                        if (rowsAffected != 1)
+                        {
+                            MessageBox.Show("The asset link could not be created.", "Insert Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            return;
+                        }
                     }
                 }
                 MessageBox.Show("Hardware and software assets linked successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -242,7 +249,14 @@ namespace ScottishGlen_Asset_Tracker
             }
             catch (SqlException ex)
             {
-                MessageBox.Show("Error saving asset link to the database: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (ex.Number == 2601 || ex.Number == 2627)
+                {
+                    MessageBox.Show("These assets are already linked.", "Asset Link Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                else
+                {
+                    MessageBox.Show("Error saving asset link to the database: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
 
