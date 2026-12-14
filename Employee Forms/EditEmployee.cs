@@ -163,12 +163,93 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
 
+            string firstName = txtFirstName.Text.Trim();
+            string lastName = txtLastName.Text.Trim();
+            string email = txtEmail.Text.Trim();
+
+            // Checks for empty fields
+            if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName) || string.IsNullOrWhiteSpace(email) || cmbDepartment.SelectedIndex == -1 || cmbDepartment.SelectedValue == null)
+            {
+                MessageBox.Show("Please complete all required fields.", "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Checks email is valid
+            if (!EmailValidation(email))
+            {
+                MessageBox.Show("Please enter a valid email.", "Invalid Email Address", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int departmentID = Convert.ToInt32(cmbDepartment.SelectedValue);
+
+            try
+            {
+                const string connectionString =
+                    "Data Source=tolmount.abertay.ac.uk;Initial Catalog=mssql2507934;Persist Security Info=True;User ID=mssql2507934;Password=6ehwx7VQMW; Encrypt=False;Connect Timeout=10";
+
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    // SQL query to update the employee
+                    const string query = @"
+                        UPDATE AssetTrackingDB.Employees 
+                        SET firstName = @FirstName, 
+                            lastName = @LastName, 
+                            email = @Email, 
+                            departmentID = @DepartmentID
+                        WHERE employeeID = @EmployeeID;";
+
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
+                    {
+                        // Uses parameters to prevent SQL injection
+                        cmd.Parameters.Add("@FirstName", SqlDbType.VarChar, 100).Value = firstName;
+                        cmd.Parameters.Add("@LastName", SqlDbType.VarChar, 100).Value = lastName;
+                        cmd.Parameters.Add("@Email", SqlDbType.VarChar, 255).Value = email;
+                        cmd.Parameters.Add("@DepartmentID", SqlDbType.Int).Value = departmentID;
+                        cmd.Parameters.Add("@EmployeeID", SqlDbType.Int).Value = employeeID;
+
+                        // Executes the query
+                        int rowsAffected = cmd.ExecuteNonQuery();
+
+                        if (rowsAffected != 1)
+                        {
+                            MessageBox.Show("The employee could not be updated.", "Update Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            return;
+                        }
+                    }
+
+                    MessageBox.Show("Employee updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    this.DialogResult = DialogResult.OK;
+                    this.Close();
+                }
+            }
+            catch (SqlException ex)
+            {
+                // Checks if account already exists
+                if (ex.Number == 2601 || ex.Number == 2627)
+                {
+                    MessageBox.Show("An employee with this email address already exists.", "Duplicate Employee", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                else
+                {
+                    MessageBox.Show("A database error occured while adding the employee.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-
+            this.DialogResult = DialogResult.Cancel;
+            this.Close();
         }
     }
 }

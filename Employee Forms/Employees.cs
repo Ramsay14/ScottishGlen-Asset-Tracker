@@ -155,10 +155,10 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
             }
 
             // Grabs the selected asset ID from DataGridView
-            int assetID = Convert.ToInt32(dgvEmployees.SelectedRows[0].Cells["Asset ID"].Value);
+            int employeeID = Convert.ToInt32(dgvEmployees.SelectedRows[0].Cells["Employee ID"].Value);
 
-            //EditEmployee editEmployee = new EditEmployee();
-            //editEmployee.Show();
+            EditEmployee editEmployee = new EditEmployee(employeeID);
+            editEmployee.Show();
         }
 
 
