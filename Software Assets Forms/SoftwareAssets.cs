@@ -88,19 +88,25 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                             SoftwareAssets.manufacturer AS [Manufacturer]
                     FROM AssetTrackingDB.SoftwareAssets
                     WHERE 
-                        (@Admin = 1 OR EXISTS
-                            (SELECT 1
+                        (
+                        @Admin = 1 
+                        OR EXISTS
+                            (
+                            SELECT 1
                             FROM AssetTrackingDB.AssetLinks
-                            INNER JOINassetTrackingDB.HardwareAssets
+                            INNER JOIN assetTrackingDB.HardwareAssets
                                 ON AssetLinks.hardwareAssetID = HardwareAssets.hardwareAssetID
                             WHERE AssetLinks.softwareAssetID = SoftwareAssets.softwareAssetID
-                            AND HardwareAssets.employeeID = @EmployeeID)
+                            AND HardwareAssets.employeeID = @EmployeeID
+                            )
                         )
                     AND
-                        SoftwareAssets.softwareAssetID LIKE @SearchTerm OR
-                        SoftwareAssets.OSName LIKE @SearchTerm OR
-                        SoftwareAssets.OSVersion LIKE @SearchTerm OR
-                        SoftwareAssets.manufacturer LIKE @SearchTerm
+                        (
+                            SoftwareAssets.softwareAssetID LIKE @SearchTerm OR
+                            SoftwareAssets.OSName LIKE @SearchTerm OR
+                            SoftwareAssets.OSVersion LIKE @SearchTerm OR
+                            SoftwareAssets.manufacturer LIKE @SearchTerm
+                        )
                     ORDER BY SoftwareAssets.softwareAssetID;";
 
                     using (SqlCommand cmd = new SqlCommand(query, connection))

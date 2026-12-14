@@ -123,7 +123,7 @@ namespace ScottishGlen_Asset_Tracker
 
         private void btnSoftwareAssets_Click(object sender, EventArgs e)
         {
-            if (!AdminNeeded())
+            if (!Session.LoggedIn)
             {
                 return;
             }

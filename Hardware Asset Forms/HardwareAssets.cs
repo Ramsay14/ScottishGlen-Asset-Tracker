@@ -19,7 +19,6 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
             InitializeComponent();
         }
 
-
         // Loads the hardware assets when the form is loaded
         private void StartHardwareAssets(object sender, EventArgs e)
         {
