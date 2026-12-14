@@ -22,12 +22,53 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
         // Loads the software assets when the form is loaded
         private void StartSoftwareAssets(object sender, EventArgs e)
         {
+            // Checks if the user is logged in before allowing access
+            if (!Session.LoggedIn)
+            {
+                MessageBox.Show("Access denied. You must be logged in to access hardware assets.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close();
+                return;
+            }
+
+            Permissions();
             LoadSoftwareAssets();
         }
+
+
+        // Sets controls based on user roles
+        private void Permissions()
+        {
+            // Only an admin can see and access these elements
+            bool admin = Session.Admin;
+
+            btnAdd.Visible = admin;
+            btnEdit.Visible = admin;
+            btnDelete.Visible = admin;
+        }
+
+
+        // Checks if user has admin permissions
+        private bool AdminNeeded()
+        {
+            if (!Session.Admin)
+            {
+                MessageBox.Show("Access denied. You do not have the required permissions to manage hardware assets.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
+        }
+
 
         // Method to load the software assets from the database
         private void LoadSoftwareAssets(string searchTerm = "")
         {
+            // If user is not logged in, not data will be displayed in the data grid view
+            if (!Session.LoggedIn)
+            {
+                dgvSoftwareAssets.DataSource = null;
+                return;
+            }
+
             try
             {
                 // Connection string to connect to the SQL Server database
@@ -38,7 +79,7 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                 {
                     connection.Open();
 
-                    // SQL query to grab software assets
+                    // SQL query to grab software assets using search terms and user roles
                     const string query = @" 
                         SELECT  
                             SoftwareAssets.softwareAssetID AS [Asset ID],
@@ -47,6 +88,15 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                             SoftwareAssets.manufacturer AS [Manufacturer]
                     FROM AssetTrackingDB.SoftwareAssets
                     WHERE 
+                        (@Admin = 1 OR EXISTS
+                            (SELECT 1
+                            FROM AssetTrackingDB.AssetLinks
+                            INNER JOINassetTrackingDB.HardwareAssets
+                                ON AssetLinks.hardwareAssetID = HardwareAssets.hardwareAssetID
+                            WHERE AssetLinks.softwareAssetID = SoftwareAssets.softwareAssetID
+                            AND HardwareAssets.employeeID = @EmployeeID)
+                        )
+                    AND
                         SoftwareAssets.softwareAssetID LIKE @SearchTerm OR
                         SoftwareAssets.OSName LIKE @SearchTerm OR
                         SoftwareAssets.OSVersion LIKE @SearchTerm OR
@@ -57,6 +107,8 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                     {
                         // Uses parameter to prevent SQL injection
                         cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchTerm.Trim() + "%");
+                        cmd.Parameters.Add("@Admin", SqlDbType.Bit).Value = Session.Admin;
+                        cmd.Parameters.Add("@EmployeeID", SqlDbType.Int).Value = Session.EmployeeID;
 
                         // Fills the DataGridView with the software assets data
                         using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
@@ -97,6 +149,12 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
         // Event handler to open the AddSoftwareAsset form
         private void btnAdd_Click(object sender, EventArgs e)
         {
+            // If user role is not admin, deny access
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             AddSoftwareAsset addAsset = new AddSoftwareAsset();
             addAsset.Show();
         }
@@ -105,6 +163,12 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
         // Event handler to open the EditSoftwareAsset form
         private void btnEdit_Click(object sender, EventArgs e)
         {
+            // If user role is not admin, deny access
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             // Checks if a row has been selected
             if (dgvSoftwareAssets.SelectedRows.Count == 0)
             {
@@ -124,6 +188,12 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
         // Event handler to delete the selected software asset
         private void btnDelete_Click(object sender, EventArgs e)
         {
+            // If user role is not admin, deny access
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
             // Checks if a row has been selected
             if (dgvSoftwareAssets.SelectedRows.Count == 0)
             {
@@ -158,7 +228,7 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                         // SQL query to delete the asset link for the selected asset
                         const string linkQuery = @"
                             DELETE FROM AssetTrackingDB.AssetLinks
-                            WHERE hardwareAssetID = @AssetID;";
+                            WHERE softwareAssetID = @AssetID;";
 
                         using (SqlCommand cmd = new SqlCommand(linkQuery, connection, transaction))
                         {
@@ -180,6 +250,7 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                             // Checks if the asset was found and deleted
                             if (rowsAffected != 1)
                             {
+                                transaction.Rollback();
                                 MessageBox.Show("This asset could not be found.", "Deletion Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             }
                         }

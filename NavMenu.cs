@@ -130,13 +130,26 @@ namespace ScottishGlen_Asset_Tracker
 
             Form currentForm = this.FindForm();
 
-            if (currentForm is Software_Assets_Forms.SoftwareAssets)
+            if (Session.Admin)
             {
-                return; // Already on the SoftwareAssets form, do nothing
-            }
+                if (currentForm is Software_Assets_Forms.SoftwareAssets)
+                {
+                    return; // Already on the SoftwareAssets form, do nothing
+                }
 
-            // Navigate to the SoftwareAssets form
-            NavigateTo(new Software_Assets_Forms.SoftwareAssets());
+                // Navigate to the SoftwareAssets form
+                NavigateTo(new Software_Assets_Forms.SoftwareAssets());
+            }
+            else
+            {
+                if (currentForm is Software_Assets_Forms.SoftwareAssets)
+                {
+                    return; // Already on the SoftwareAssets form, do nothing
+                }
+
+                // Navigate employees to the their version of the SoftwareAssets form
+                NavigateTo(new Software_Assets_Forms.SoftwareAssets()); 
+            }
         }
 
         private void btnLinkAssets_Click(object sender, EventArgs e)
