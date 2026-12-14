@@ -101,23 +101,23 @@ namespace ScottishGlen_Asset_Tracker
             // Navigates admins to the hardware asset page
             if (Session.Admin) 
             {
-                if (currentForm is Hardware_Assets_Forms.AddHardwareAsset)
+                if (currentForm is Hardware_Assets_Forms.HardwareAssets)
                 {
                     return; // Already on the HardwareAssets form, do nothing
                 }
 
                 // Navigate to the HardwareAssets form
-                NavigateTo(new Hardware_Assets_Forms.AddHardwareAsset());
+                NavigateTo(new Hardware_Assets_Forms.HardwareAssets());
             }
             else
             {
-                if (currentForm is Hardware_Assets_Forms.AddHardwareAsset)
+                if (currentForm is Hardware_Assets_Forms.HardwareAssets)
                 {
                     return; // Already on the HardwareAssets form, do nothing
                 }
 
                 // Navigate employees to the their version of the HardwareAssets form
-                NavigateTo(new Hardware_Assets_Forms.AddHardwareAsset());
+                NavigateTo(new Hardware_Assets_Forms.HardwareAssets());
             }
         }
 

@@ -22,7 +22,7 @@ namespace ScottishGlen_Asset_Tracker
             // Clears session before application starts
             Session.ClearSession();
 
-            // Shows the login form before the dashboard
+            //Shows the login form before the dashboard
             using (Login login = new Login())
             {
                 // Opens the dashboard if the user has logged in successfully

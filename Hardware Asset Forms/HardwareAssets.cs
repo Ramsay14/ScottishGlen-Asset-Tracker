@@ -104,7 +104,7 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
                         cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchTerm.Trim() + "%");
                         // Passes the users role and employee ID
                         cmd.Parameters.Add("@Admin", SqlDbType.Bit).Value = Session.Admin;
-                        cmd.Parameters.Add("@EmployeeID", SqlDbType.Bit).Value = Session.EmployeeID;
+                        cmd.Parameters.Add("@EmployeeID", SqlDbType.Int).Value = Session.EmployeeID;
 
                         // Fills the DataGridView with the hardware assets data
                         using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
