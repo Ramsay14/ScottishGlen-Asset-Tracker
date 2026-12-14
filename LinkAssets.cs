@@ -18,8 +18,25 @@ namespace ScottishGlen_Asset_Tracker
             InitializeComponent();
         }
 
+        // Checks if user has admin permissions
+        private bool AdminNeeded()
+        {
+            if (!Session.Admin)
+            {
+                MessageBox.Show("Access denied. You do not have the required permissions to link assets.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
+        }
+
         private void LinkAssets_Load(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
+
             LoadHardwareAssets();
             LoadSoftwareAssets();
             LoadAssetLinks();
@@ -28,6 +45,12 @@ namespace ScottishGlen_Asset_Tracker
         // Method to load hardware assets from the database
         private void LoadHardwareAssets()
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
+
             try
             {
                 // Connection string to connect to the SQL Server database
@@ -67,6 +90,12 @@ namespace ScottishGlen_Asset_Tracker
         // Method to load software assets from the database
         private void LoadSoftwareAssets()
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
+
             try
             {
                 // Connection string to connect to the SQL Server database
@@ -106,6 +135,12 @@ namespace ScottishGlen_Asset_Tracker
         // Method to load asset links from the database
         private void LoadAssetLinks()
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
+
             try
             {
                 // Connection string to connect to the SQL Server database
@@ -147,6 +182,12 @@ namespace ScottishGlen_Asset_Tracker
         // Method to save the selected assets that should been linked to the database
         private void SaveAssetLink()
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
+
             // Check that a hardware and software asset has been selected, if not, show an error message and return
             if (cmbHardwareAssets.SelectedIndex == -1 && cmbSoftwareAssets.SelectedIndex == -1)
             {
@@ -208,6 +249,12 @@ namespace ScottishGlen_Asset_Tracker
         // Event handler for the "Link Assets" button click event. Calls the SaveAssetLink method to save the selected assets to the database
         private void btnLinkAssets_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
+
             SaveAssetLink();
         }
 

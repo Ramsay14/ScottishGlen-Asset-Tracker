@@ -55,6 +55,12 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
         // Method to grab software information from the system
         public void LoadSoftwareInfo()
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
+
             try
             {
                 const string query = @"

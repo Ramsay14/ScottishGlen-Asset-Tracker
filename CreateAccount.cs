@@ -20,8 +20,25 @@ namespace ScottishGlen_Asset_Tracker
             InitializeComponent();
         }
 
+        // Checks if user has admin permissions
+        private bool AdminNeeded()
+        {
+            if (!Session.Admin)
+            {
+                MessageBox.Show("Access denied. You do not have the required permissions to create accounts.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
+        }
+
         private void CreateAccount_Load(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
+
             LoadEmployees();
             LoadRoles();
         }
@@ -30,6 +47,12 @@ namespace ScottishGlen_Asset_Tracker
         // Method to load employee details into the form
         private void LoadEmployees()
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
+
             try
             {
                 // Connection string to connect to the SQL Server database
@@ -100,6 +123,12 @@ namespace ScottishGlen_Asset_Tracker
         // Event handler for Create Account button
         private void btnCreate_Click(object sender, EventArgs e)
         {
+            if (!AdminNeeded())
+            {
+                this.Close();
+                return;
+            }
+
             // Stores the data in entered fields on the form
             string email = txtEmail.Text.Trim();
             string password = txtPassword.Text.Trim();

@@ -16,5 +16,16 @@ namespace ScottishGlen_Asset_Tracker
         {
             InitializeComponent();
         }
+
+        // Checks if user has admin permissions
+        private bool AdminNeeded()
+        {
+            if (!Session.Admin)
+            {
+                MessageBox.Show("Access denied. You do not have the required permissions to check vulnerabilities.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
+        }
     }
 }
