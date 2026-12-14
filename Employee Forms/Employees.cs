@@ -134,8 +134,14 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
                 return;
             }
 
-            AddEmployee addEmployee = new AddEmployee();
-            addEmployee.Show();
+            using (AddEmployee addEmployee = new AddEmployee())
+            {
+                // Auto refreshes data grid view
+                if (addEmployee.ShowDialog(this) == DialogResult.OK)
+                {
+                    LoadEmployees(dgvEmployees.Text);
+                }
+            }
         }
 
 
@@ -157,8 +163,14 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
             // Grabs the selected asset ID from DataGridView
             int employeeID = Convert.ToInt32(dgvEmployees.SelectedRows[0].Cells["Employee ID"].Value);
 
-            EditEmployee editEmployee = new EditEmployee(employeeID);
-            editEmployee.Show();
+            using (EditEmployee editEmployee = new EditEmployee(employeeID))
+            {
+                // Auto refreshes data grid view
+                if (editEmployee.ShowDialog(this) == DialogResult.OK)
+                {
+                    LoadEmployees(dgvEmployees.Text);
+                }
+            }
         }
 
 

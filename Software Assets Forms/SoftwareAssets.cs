@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ScottishGlen_Asset_Tracker.Hardware_Assets_Forms;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -162,8 +163,14 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                 return;
             }
 
-            AddSoftwareAsset addAsset = new AddSoftwareAsset();
-            addAsset.Show();
+            using (AddSoftwareAsset addAsset = new AddSoftwareAsset())
+            {
+                // Auto refreshes data grid view
+                if (addAsset.ShowDialog(this) == DialogResult.OK)
+                {
+                    LoadSoftwareAssets(dgvSoftwareAssets.Text);
+                }
+            }
         }
 
 
@@ -186,9 +193,14 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
             // Grabs the selected asset ID from DataGridView
             int assetID = Convert.ToInt32(dgvSoftwareAssets.SelectedRows[0].Cells["Asset ID"].Value);
 
-            // Opens the EditSoftwareAsset form with the selected asset ID
-            EditSoftwareAsset editAsset = new EditSoftwareAsset(assetID);
-            editAsset.Show();
+            using (EditSoftwareAsset editAsset = new EditSoftwareAsset(assetID))
+            {
+                // Auto refreshes data grid view
+                if (editAsset.ShowDialog(this) == DialogResult.OK)
+                {
+                    LoadSoftwareAssets(dgvSoftwareAssets.Text);
+                }
+            }
         }
 
 
