@@ -69,6 +69,18 @@
     <Compile Include="Dashboard.Designer.cs">
       <DependentUpon>Dashboard.cs</DependentUpon>
     </Compile>
+    <Compile Include="Employee Forms\AddEmployee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Employee Forms\AddEmployee.Designer.cs">
+      <DependentUpon>AddEmployee.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Employee Forms\EditEmployee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Employee Forms\EditEmployee.Designer.cs">
+      <DependentUpon>EditEmployee.cs</DependentUpon>
+    </Compile>
     <Compile Include="Hardware Asset Forms\AddHardwareAsset.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -81,10 +93,10 @@
     <Compile Include="Hardware Asset Forms\EditHardwareAsset.Designer.cs">
       <DependentUpon>EditHardwareAsset.cs</DependentUpon>
     </Compile>
-    <Compile Include="Employees.cs">
+    <Compile Include="Employee Forms\Employees.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Employees.Designer.cs">
+    <Compile Include="Employee Forms\Employees.Designer.cs">
       <DependentUpon>Employees.cs</DependentUpon>
     </Compile>
     <Compile Include="Hardware Asset Forms\HardwareAssets.cs">
@@ -148,7 +160,7 @@
     <EmbeddedResource Include="Hardware Asset Forms\EditHardwareAsset.resx">
       <DependentUpon>EditHardwareAsset.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Employees.resx">
+    <EmbeddedResource Include="Employee Forms\Employees.resx">
       <DependentUpon>Employees.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Hardware Asset Forms\AddHardwareAsset.resx">
