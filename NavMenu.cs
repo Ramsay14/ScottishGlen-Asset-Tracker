@@ -85,18 +85,6 @@ namespace ScottishGlen_Asset_Tracker
             // Shows the new form
             newForm.Show();
 
-            // 
-            //if (newForm.IsDisposed || !newForm.Visible)
-            //{
-            //    newForm.Dispose();
-
-            //    if (Session.LoggedIn && !currentForm.IsDisposed)
-            //    {
-            //        currentForm.Show();
-            //    }
-            //    return;
-            //}
-
             // Closes the previous unless its the dashboard
             if (!(currentForm is Dashboard))
             {

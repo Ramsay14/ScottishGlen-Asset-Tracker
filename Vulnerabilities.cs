@@ -5,6 +5,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -111,6 +112,46 @@ namespace ScottishGlen_Asset_Tracker
 
                 MessageBox.Show("Could not retrieve software assets from the database.", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void btnCheck_Click(object sender, EventArgs e)
+        {
+            // If user role is not admin, deny access
+            if (!AdminNeeded())
+            {
+                return;
+            }
+
+            // Checks that asset is selected
+            if (cmbSoftwareAssets.SelectedIndex == -1 || cmbSoftwareAssets.SelectedItem == null)
+            {
+                MessageBox.Show("Please select a software asset to check.", "No Software Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Retrieves the asset selected from the ComboBox
+            DataRowView selectedSoftware = cmbSoftwareAssets.SelectedItem as DataRowView;
+
+            if (selectedSoftware == null)
+            {
+                return;
+            }
+
+            // Retrieve software details
+            int softwareAssetID = Convert.ToInt32(selectedSoftware["softwareAssetID"]);
+            string OSName = selectedSoftware["OSName"].ToString();
+            string OSVersion = selectedSoftware["OSVersion"].ToString();
+            string manufacturer = selectedSoftware["manufacturer"].ToString();
+
+            // Checks the software details are available
+            if (string.IsNullOrWhiteSpace(OSName) || string.IsNullOrWhiteSpace(OSVersion) || string.IsNullOrWhiteSpace(manufacturer))
+            {
+                MessageBox.Show("Unable to check this software asset. The selected software asset has required information that is missing.", "Missing Software Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Displays software details for testing purposes
+            MessageBox.Show("Software Asset ID: " + softwareAssetID + "\nOS Name: " + OSName + "\nOS Version: " + OSVersion + "\nManufacturer: " + manufacturer, "Selected Software Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

@@ -97,6 +97,7 @@
             this.btnCheck.TabIndex = 3;
             this.btnCheck.Text = "Check Vulnerabilities";
             this.btnCheck.UseVisualStyleBackColor = true;
+            this.btnCheck.Click += new System.EventHandler(this.btnCheck_Click);
             // 
             // cmbSoftwareAssets
             // 
