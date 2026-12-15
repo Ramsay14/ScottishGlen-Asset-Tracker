@@ -126,6 +126,7 @@
     <Compile Include="NavMenu.Designer.cs">
       <DependentUpon>NavMenu.cs</DependentUpon>
     </Compile>
+    <Compile Include="NvdService.cs" />
     <Compile Include="PasswordHash.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -154,6 +155,7 @@
     <Compile Include="Vulnerabilities.Designer.cs">
       <DependentUpon>Vulnerabilities.cs</DependentUpon>
     </Compile>
+    <Compile Include="VulnerabilitiesInfo.cs" />
     <EmbeddedResource Include="CreateAccount.resx">
       <DependentUpon>CreateAccount.cs</DependentUpon>
     </EmbeddedResource>

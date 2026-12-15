@@ -17,6 +17,8 @@ namespace ScottishGlen_Asset_Tracker
 {
     public partial class Vulnerabilities : Form
     {
+        private readonly NvdService nvdService = new NvdService();
+
         public Vulnerabilities()
         {
             InitializeComponent();
@@ -117,7 +119,7 @@ namespace ScottishGlen_Asset_Tracker
             }
         }
 
-        private void btnCheck_Click(object sender, EventArgs e)
+        private async void btnCheck_Click(object sender, EventArgs e)
         {
             // If user role is not admin, deny access
             if (!AdminNeeded())
@@ -154,7 +156,64 @@ namespace ScottishGlen_Asset_Tracker
             }
 
             // Displays software details for testing purposes
-            MessageBox.Show("Software Asset ID: " + softwareAssetID + "\nOS Name: " + OSName + "\nOS Version: " + OSVersion + "\nManufacturer: " + manufacturer, "Selected Software Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //MessageBox.Show("Software Asset ID: " + softwareAssetID + "\nOS Name: " + OSName + "\nOS Version: " + OSVersion + "\nManufacturer: " + manufacturer, "Selected Software Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            try
+            {
+                // Prevents sending multiple requests at the same time
+                btnCheck.Enabled = false;
+                cmbSoftwareAssets.Enabled = false;
+
+                // Displays current status
+                progressBar.Visible = true;
+                lblStatus.Text = "Status: Connecting to NVD...";
+
+                // Tests API connection
+                int totalResults = await nvdService.TestConnAsync();
+
+                // If form is closed or user is logged out, stops updates 
+                if (IsDisposed || Disposing || !Session.Admin)
+                {
+                    return;
+                }
+
+                lblStatus.Text = "Status: API connected successfully.";
+                MessageBox.Show("Successfully connected to the NVD API." + "\n\nTotal vulnerability records: " + totalResults, "Connection Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (HttpRequestException)
+            {
+                if (!IsDisposed && !Disposing && Session.Admin)
+                {
+                    lblStatus.Text = "Status: API connection failed.";
+                    MessageBox.Show("Unable to connect to the NVD API.", "Connection Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            catch (TaskCanceledException)
+            {
+                if (!IsDisposed && !Disposing && Session.Admin)
+                {
+                    lblStatus.Text = "Status: Request timed out.";
+                    MessageBox.Show("The NVD API request timed out. Try again later.", "Request Timed Out", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception)
+            {
+                if (!IsDisposed && !Disposing && Session.Admin)
+                {
+                    lblStatus.Text = "Status: Unexpected error occurred.";
+                    MessageBox.Show("An error occurred while processing the NVD response", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            finally
+            {
+                // Resets controls
+                if (!IsDisposed && !Disposing && Session.Admin)
+                {
+                    progressBar.Visible = false;
+                    btnCheck.Enabled = true;
+                    cmbSoftwareAssets.Enabled = true;
+                }
+            }
         }
     }
 }
