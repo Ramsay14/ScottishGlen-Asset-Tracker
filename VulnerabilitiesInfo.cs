@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ScottishGlen_Asset_Tracker
 {
-    internal class VulnerabilitiesInfo
+    public class VulnerabilitiesInfo
     {
         // Unique vulnerability tracker
         public string CVEID { get; set; }

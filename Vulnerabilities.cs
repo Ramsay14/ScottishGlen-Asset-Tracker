@@ -119,6 +119,38 @@ namespace ScottishGlen_Asset_Tracker
             }
         }
 
+        // Method to format the Data Grid View
+        private void FormatVulnerabilityGrid()
+        {
+            // Configures column headings
+            dgvVulnerabilities.Columns["CVEID"].HeaderText = "CVE ID";
+            dgvVulnerabilities.Columns["Description"].HeaderText = "Description";
+            dgvVulnerabilities.Columns["Severity"].HeaderText = "Severity";
+            dgvVulnerabilities.Columns["CVSSScore"].HeaderText = "CVSS Score";
+            dgvVulnerabilities.Columns["CVSSVersion"].HeaderText = "CVSS Version";
+            dgvVulnerabilities.Columns["PublishDate"].HeaderText = "Published Date";
+
+            // Displays CVSS scores to one decimal space
+            dgvVulnerabilities.Columns["CVSSScore"].DefaultCellStyle.Format = "0.0";
+
+            // Sets column order
+            dgvVulnerabilities.Columns["CVEID"].DisplayIndex = 0;
+            dgvVulnerabilities.Columns["Description"].DisplayIndex = 1;
+            dgvVulnerabilities.Columns["Severity"].DisplayIndex = 2;
+            dgvVulnerabilities.Columns["CVSSScore"].DisplayIndex = 3;
+            dgvVulnerabilities.Columns["CVSSVersion"].DisplayIndex = 4;
+            dgvVulnerabilities.Columns["PublishDate"].DisplayIndex = 5;
+
+            // Adds extra space
+            dgvVulnerabilities.Columns["Description"].FillWeight = 300;
+
+            // Allows long descriptions to wrap
+            dgvVulnerabilities.Columns["Description"].DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+
+            dgvVulnerabilities.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+        }
+
+
         private async void btnCheck_Click(object sender, EventArgs e)
         {
             // If user role is not admin, deny access
@@ -155,10 +187,6 @@ namespace ScottishGlen_Asset_Tracker
                 return;
             }
 
-            // Displays software details for testing purposes
-            //MessageBox.Show("Software Asset ID: " + softwareAssetID + "\nOS Name: " + OSName + "\nOS Version: " + OSVersion + "\nManufacturer: " + manufacturer, "Selected Software Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            // Converts the asset into CPE search pattern
             string cpeMatch = CpeMapper.GetCpeMatch(OSName, OSVersion, manufacturer);
 
             // Checks if operating system is supported
@@ -169,37 +197,41 @@ namespace ScottishGlen_Asset_Tracker
                 return;
             }
 
-            // Temporary message to verify CPE matching
-            MessageBox.Show(
-                "Operating System: " + OSName +
-                "\nVersion: " + OSVersion +
-                "\nManufacturer: " + manufacturer +
-                "\n\nCPE Search Pattern:\n" + cpeMatch,
-                "CPE Matching Successful",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-
             try
             {
-                // Prevents sending multiple requests at the same time
+                // Prevents simultaneous requests
                 btnCheck.Enabled = false;
                 cmbSoftwareAssets.Enabled = false;
 
-                // Displays current status
+                // Clears previous vulnerability results
+                dgvVulnerabilities.DataSource = null;
+
+                // Displays the loading indicator
                 progressBar.Visible = true;
-                lblStatus.Text = "Status: Connecting to NVD...";
+                lblStatus.Text = "Status: Checking vulnerabilities...";
 
-                // Tests API connection
-                int totalResults = await nvdService.TestConnAsync();
+                // Retrieves matching HIGH and CRITICAL vulnerabilities
+                List<VulnerabilitiesInfo> vulnerabilities = await nvdService.GetVulnerabilitiesAsync(cpeMatch);
 
-                // If form is closed or user is logged out, stops updates 
+                // Prevents updates after logout or form closure
                 if (IsDisposed || Disposing || !Session.Admin)
                 {
                     return;
                 }
 
-                lblStatus.Text = "Status: API connected successfully.";
-                MessageBox.Show("Successfully connected to the NVD API." + "\n\nTotal vulnerability records: " + totalResults, "Connection Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                // Formats the DataGridView columns
+                FormatVulnerabilityGrid();
+
+                // Displays the result count
+                lblStatus.Text = "Status: " +
+                    vulnerabilities.Count +
+                    " potential HIGH/CRITICAL vulnerabilities found.";
+
+                // Handles empty results
+                if (vulnerabilities.Count == 0)
+                {
+                    MessageBox.Show("No matching HIGH or CRITICAL vulnerabilities were returned by NVD.\n\n" + "This does not guarantee that the software is secure.", "No Matching Vulnerabilities", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
             }
             catch (HttpRequestException)
             {
