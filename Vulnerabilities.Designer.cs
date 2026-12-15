@@ -60,7 +60,7 @@
             // 
             this.lblStatus.AutoSize = true;
             this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStatus.Location = new System.Drawing.Point(66, 525);
+            this.lblStatus.Location = new System.Drawing.Point(338, 516);
             this.lblStatus.Name = "lblStatus";
             this.lblStatus.Size = new System.Drawing.Size(138, 17);
             this.lblStatus.TabIndex = 6;
@@ -68,7 +68,7 @@
             // 
             // progressBar
             // 
-            this.progressBar.Location = new System.Drawing.Point(230, 525);
+            this.progressBar.Location = new System.Drawing.Point(69, 516);
             this.progressBar.Name = "progressBar";
             this.progressBar.Size = new System.Drawing.Size(230, 23);
             this.progressBar.Style = System.Windows.Forms.ProgressBarStyle.Marquee;

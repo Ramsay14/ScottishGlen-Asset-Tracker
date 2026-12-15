@@ -158,6 +158,27 @@ namespace ScottishGlen_Asset_Tracker
             // Displays software details for testing purposes
             //MessageBox.Show("Software Asset ID: " + softwareAssetID + "\nOS Name: " + OSName + "\nOS Version: " + OSVersion + "\nManufacturer: " + manufacturer, "Selected Software Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+            // Converts the asset into CPE search pattern
+            string cpeMatch = CpeMapper.GetCpeMatch(OSName, OSVersion, manufacturer);
+
+            // Checks if operating system is supported
+            if(string.IsNullOrWhiteSpace(cpeMatch))
+            {
+                lblStatus.Text = "Status: Operating system not supported.";
+                MessageBox.Show("The operating system or version is not supported by the vulnerability checker.", "Unsupported Software", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Temporary message to verify CPE matching
+            MessageBox.Show(
+                "Operating System: " + OSName +
+                "\nVersion: " + OSVersion +
+                "\nManufacturer: " + manufacturer +
+                "\n\nCPE Search Pattern:\n" + cpeMatch,
+                "CPE Matching Successful",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+
             try
             {
                 // Prevents sending multiple requests at the same time
