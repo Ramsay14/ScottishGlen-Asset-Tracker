@@ -29,16 +29,103 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.label3 = new System.Windows.Forms.Label();
+            this.progressBar = new System.Windows.Forms.ProgressBar();
+            this.dgvVulnerabilities = new System.Windows.Forms.DataGridView();
+            this.btnCheck = new System.Windows.Forms.Button();
+            this.cmbSoftwareAssets = new System.Windows.Forms.ComboBox();
+            this.lblSoftware = new System.Windows.Forms.Label();
+            this.lblTitle = new System.Windows.Forms.Label();
             this.navMenu1 = new ScottishGlen_Asset_Tracker.NavMenu();
+            this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvVulnerabilities)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.label3);
+            this.panel1.Controls.Add(this.progressBar);
+            this.panel1.Controls.Add(this.dgvVulnerabilities);
+            this.panel1.Controls.Add(this.btnCheck);
+            this.panel1.Controls.Add(this.cmbSoftwareAssets);
+            this.panel1.Controls.Add(this.lblSoftware);
+            this.panel1.Controls.Add(this.lblTitle);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(200, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(884, 646);
             this.panel1.TabIndex = 1;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(66, 525);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(138, 17);
+            this.label3.TabIndex = 6;
+            this.label3.Text = "Status: Ready to check";
+            // 
+            // progressBar
+            // 
+            this.progressBar.Location = new System.Drawing.Point(230, 525);
+            this.progressBar.Name = "progressBar";
+            this.progressBar.Size = new System.Drawing.Size(230, 23);
+            this.progressBar.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
+            this.progressBar.TabIndex = 5;
+            this.progressBar.Visible = false;
+            // 
+            // dgvVulnerabilities
+            // 
+            this.dgvVulnerabilities.AllowUserToAddRows = false;
+            this.dgvVulnerabilities.AllowUserToDeleteRows = false;
+            this.dgvVulnerabilities.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvVulnerabilities.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvVulnerabilities.Location = new System.Drawing.Point(69, 292);
+            this.dgvVulnerabilities.MultiSelect = false;
+            this.dgvVulnerabilities.Name = "dgvVulnerabilities";
+            this.dgvVulnerabilities.ReadOnly = true;
+            this.dgvVulnerabilities.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvVulnerabilities.Size = new System.Drawing.Size(742, 209);
+            this.dgvVulnerabilities.TabIndex = 4;
+            // 
+            // btnCheck
+            // 
+            this.btnCheck.Location = new System.Drawing.Point(69, 241);
+            this.btnCheck.Name = "btnCheck";
+            this.btnCheck.Size = new System.Drawing.Size(104, 35);
+            this.btnCheck.TabIndex = 3;
+            this.btnCheck.Text = "Check Vulnerabilities";
+            this.btnCheck.UseVisualStyleBackColor = true;
+            // 
+            // cmbSoftwareAssets
+            // 
+            this.cmbSoftwareAssets.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbSoftwareAssets.FormattingEnabled = true;
+            this.cmbSoftwareAssets.Location = new System.Drawing.Point(69, 194);
+            this.cmbSoftwareAssets.Name = "cmbSoftwareAssets";
+            this.cmbSoftwareAssets.Size = new System.Drawing.Size(230, 21);
+            this.cmbSoftwareAssets.TabIndex = 2;
+            // 
+            // lblSoftware
+            // 
+            this.lblSoftware.AutoSize = true;
+            this.lblSoftware.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSoftware.Location = new System.Drawing.Point(66, 174);
+            this.lblSoftware.Name = "lblSoftware";
+            this.lblSoftware.Size = new System.Drawing.Size(94, 17);
+            this.lblSoftware.TabIndex = 1;
+            this.lblSoftware.Text = "Software Asset";
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 14.25F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))));
+            this.lblTitle.Location = new System.Drawing.Point(336, 71);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(201, 25);
+            this.lblTitle.TabIndex = 0;
+            this.lblTitle.Text = "Vulnerability Checker";
             // 
             // navMenu1
             // 
@@ -61,6 +148,9 @@
             this.Name = "Vulnerabilities";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Vulnerabilities";
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvVulnerabilities)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -68,5 +158,12 @@
         #endregion
         private System.Windows.Forms.Panel panel1;
         private NavMenu navMenu1;
+        private System.Windows.Forms.Button btnCheck;
+        private System.Windows.Forms.ComboBox cmbSoftwareAssets;
+        private System.Windows.Forms.Label lblSoftware;
+        private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.ProgressBar progressBar;
+        private System.Windows.Forms.DataGridView dgvVulnerabilities;
     }
 }
