@@ -184,15 +184,24 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
             // Checks if a row has been selected
             if (dgvEmployees.SelectedRows.Count == 0)
             {
-                MessageBox.Show("No employee selected. Please select an employees details to delete.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("No employee selected. Please select an employee to delete.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // Grabs the selected employee ID from DataGridView
-            int assetID = Convert.ToInt32(dgvEmployees.SelectedRows[0].Cells["Asset ID"].Value);
+            // Grabs the selected employee ID and name from DataGridView
+            int employeeID = Convert.ToInt32(dgvEmployees.SelectedRows[0].Cells["Employee ID"].Value);
+            string firstName = dgvEmployees.SelectedRows[0].Cells["First Name"].Value.ToString();
+            string lastName = dgvEmployees.SelectedRows[0].Cells["Last Name"].Value.ToString();
+
+            // Prevents user from deleting themselves
+            if (employeeID == Session.EmployeeID)
+            {
+                MessageBox.Show("You cannot delete your own employee record.", "Deletion Prevented", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             // Confirmation dialog for deletion
-            DialogResult result = MessageBox.Show("Are you sure you want to delete this hardware asset?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            DialogResult result = MessageBox.Show("Are you sure you want to delete this employee record?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
             //
             if (result != DialogResult.Yes)
@@ -212,47 +221,76 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
 
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
-                        // SQL query to delete the asset link for the selected asset
-                        const string linkQuery = @"
-                            DELETE FROM AssetTrackingDB.AssetLinks
-                            WHERE hardwareAssetID = @AssetID;";
+                        // Checks for assigned assets for the employee
+                        const string checkQuery = @"
+                            SELECT COUNT(*)
+                            FROM AssetTrackingDB.HardwareAssets
+                            WHERE employeeID = @EmployeeID;";
 
-                        using (SqlCommand cmd = new SqlCommand(linkQuery, connection, transaction))
+                        using (SqlCommand cmd = new SqlCommand(checkQuery, connection, transaction))
                         {
-                            cmd.Parameters.AddWithValue("@AssetID", assetID);
+                            cmd.Parameters.Add("@EmployeeID", SqlDbType.Int).Value = employeeID;
+
+                            int assignedAssets = Convert.ToInt32(cmd.ExecuteScalar());
+                            
+                            if (assignedAssets > 0)
+                            {
+                                transaction.Rollback();
+                                MessageBox.Show("Employee still has assets assigned to them. You must reassign their asset before deleting the employee.", "Deletion Prevention", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                return;
+                            }
+                        }
+
+                        // SQL query to delete the employees account
+                        const string deleteAccountQuery = @"
+                            DELETE FROM AssetTrackingDB.UserAccounts
+                            WHERE employeeID = @EmployeeID;";
+
+                        using (SqlCommand cmd = new SqlCommand(deleteAccountQuery, connection, transaction))
+                        {
+                            // Uses parameter to prevent SQL injection
+                            cmd.Parameters.Add("@EmployeeID", SqlDbType.Int).Value = employeeID;
                             cmd.ExecuteNonQuery();
                         }
 
-                        // SQL query to delete the asset link for the selected asset
-                        const string assetQuery = @"
-                            DELETE FROM AssetTrackingDB.HardwareAssets
-                            WHERE hardwareAssetID = @AssetID;";
+                        // SQL query to delete the employees records
+                        const string deleteEmployeeQuery = @"
+                            DELETE FROM AssetTrackingDB.Employees
+                            WHERE employeeID = @EmployeeID;";
 
-                        using (SqlCommand cmd = new SqlCommand(assetQuery, connection, transaction))
+                        using (SqlCommand cmd = new SqlCommand(deleteEmployeeQuery, connection, transaction))
                         {
                             // Uses parameter to prevent SQL injection
-                            cmd.Parameters.AddWithValue("@AssetID", assetID);
+                            cmd.Parameters.Add("@EmployeeID", SqlDbType.Int).Value = employeeID;
+
                             int rowsAffected = cmd.ExecuteNonQuery();
 
-                            // Checks if the asset was found and deleted
                             if (rowsAffected != 1)
                             {
-                                transaction.Rollback();
-                                MessageBox.Show("This employee could not be found.", "Deletion Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                transaction.Rollback(); // Prevents a partial deletion
+                                MessageBox.Show("Employee could not be deleted.", "Deletion Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                return;
                             }
                         }
 
                         // Commit both deletions if successful
                         transaction.Commit();
-                        MessageBox.Show("Employee deleted successfully.", "Deletion Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                        LoadEmployees(); // Refreshes the DataGridView
                     }
                 }
+                MessageBox.Show("Employee deleted successfully.", "Deletion Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                LoadEmployees(dgvEmployees.Text); // Refreshes the DataGridView
             }
-            catch (Exception ex)
+            catch (SqlException ex)
             {
-                MessageBox.Show("An error occurred while deleting the employee: " + ex.Message, "Deletion Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (ex.Number == 547)
+                {
+                    MessageBox.Show("This employee cannot be deleted.", "Deletion Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                } 
+                else
+                {
+                    MessageBox.Show("A database error occurred while deleting the employee.", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
 
@@ -265,8 +303,14 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
                 return;
             }
 
-            CreateAccount createAccount = new CreateAccount();
-            createAccount.Show();
+            using (CreateAccount createAccount = new CreateAccount())
+            {
+                // Auto refreshes data grid view
+                if (createAccount.ShowDialog(this) == DialogResult.OK)
+                {
+                    LoadEmployees(dgvEmployees.Text);
+                }
+            }
         }
     }
 }
