@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
-            this.label3 = new System.Windows.Forms.Label();
+            this.lblStatus = new System.Windows.Forms.Label();
             this.progressBar = new System.Windows.Forms.ProgressBar();
             this.dgvVulnerabilities = new System.Windows.Forms.DataGridView();
             this.btnCheck = new System.Windows.Forms.Button();
@@ -43,7 +43,7 @@
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.label3);
+            this.panel1.Controls.Add(this.lblStatus);
             this.panel1.Controls.Add(this.progressBar);
             this.panel1.Controls.Add(this.dgvVulnerabilities);
             this.panel1.Controls.Add(this.btnCheck);
@@ -56,15 +56,15 @@
             this.panel1.Size = new System.Drawing.Size(884, 646);
             this.panel1.TabIndex = 1;
             // 
-            // label3
+            // lblStatus
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(66, 525);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(138, 17);
-            this.label3.TabIndex = 6;
-            this.label3.Text = "Status: Ready to check";
+            this.lblStatus.AutoSize = true;
+            this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStatus.Location = new System.Drawing.Point(66, 525);
+            this.lblStatus.Name = "lblStatus";
+            this.lblStatus.Size = new System.Drawing.Size(138, 17);
+            this.lblStatus.TabIndex = 6;
+            this.lblStatus.Text = "Status: Ready to check";
             // 
             // progressBar
             // 
@@ -148,6 +148,7 @@
             this.Name = "Vulnerabilities";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Vulnerabilities";
+            this.Load += new System.EventHandler(this.Vulnerabilities_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvVulnerabilities)).EndInit();
@@ -162,7 +163,7 @@
         private System.Windows.Forms.ComboBox cmbSoftwareAssets;
         private System.Windows.Forms.Label lblSoftware;
         private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lblStatus;
         private System.Windows.Forms.ProgressBar progressBar;
         private System.Windows.Forms.DataGridView dgvVulnerabilities;
     }
