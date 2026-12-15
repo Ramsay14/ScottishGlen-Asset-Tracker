@@ -8,6 +8,13 @@ namespace ScottishGlen_Asset_Tracker
 {
     internal static class Program
     {
+        public static bool LogoutRequested { get; private set; }
+
+        public static void RequestLogout()
+        {
+            LogoutRequested = true;
+        }
+
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
@@ -17,23 +24,46 @@ namespace ScottishGlen_Asset_Tracker
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            //Application.Run(new CreateAccount());
-
-            // Clears session before application starts
-            Session.ClearSession();
-
-            //Shows the login form before the dashboard
-            using (Login login = new Login())
+            try
             {
-                // Opens the dashboard if the user has logged in successfully
-                if (login.ShowDialog() == DialogResult.OK && Session.LoggedIn)
+                // Allows user to login after logging out
+                while (true)
                 {
-                    Application.Run(new Dashboard());
+                    // Clears session before application starts
+                    Session.ClearSession();
+
+                    LogoutRequested = false;
+
+                    //Shows the login form before the dashboard
+                    using (Login login = new Login())
+                    {
+                        // Exits program if login fails
+                        if (login.ShowDialog() != DialogResult.OK || !Session.LoggedIn)
+                        {
+                            break;
+                        }
+                    }
+
+                    // Starts application
+                    using (Dashboard dashboard = new Dashboard())
+                    {
+                        Application.Run(dashboard);
+                    }
+
+                    // Clears users info
+                    Session.ClearSession();
+
+                    if (!LogoutRequested)
+                    {
+                        break;
+                    }
                 }
             }
-
-            // Clears session after exiting application
-            Session.ClearSession();
+            finally
+            {
+                // Clears session after exiting application
+                Session.ClearSession();
+            }
         }
     }
 }

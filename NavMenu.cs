@@ -61,23 +61,56 @@ namespace ScottishGlen_Asset_Tracker
         }
 
 
-        // Method to navigate to a new form and hide the current form
+        // Method to navigate between forms
         private void NavigateTo(Form newForm)
         {
-            // Get the current form that contains this UserControl
+            // Stops navigation if theres no session
+            if (!Session.LoggedIn)
+            {
+                newForm.Dispose();
+                return;
+            }
+
+            // Get the form that contains nav menu
             Form currentForm = this.FindForm();
 
-            // Checks if the current form is null before attempting to hide it
             if (currentForm == null)
-            return;
+            {
+                newForm.Dispose();
+                return;
+            }
 
-            // Hide the current form and show the new form
+            // Hides the current form
             currentForm.Hide();
+            // Shows the new form
             newForm.Show();
+
+            // 
+            //if (newForm.IsDisposed || !newForm.Visible)
+            //{
+            //    newForm.Dispose();
+
+            //    if (Session.LoggedIn && !currentForm.IsDisposed)
+            //    {
+            //        currentForm.Show();
+            //    }
+            //    return;
+            //}
+
+            // Closes the previous unless its the dashboard
+            if (!(currentForm is Dashboard))
+            {
+                currentForm.Close();
+            } 
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {
+            if (!Session.LoggedIn)
+            {
+                return;
+            }
+
             Form currentForm = this.FindForm();
 
             if (currentForm is Dashboard)
@@ -85,8 +118,16 @@ namespace ScottishGlen_Asset_Tracker
                 return; // Already on the Dashboard, do nothing
             }
 
-            // Navigate to the Dashboard form
-            NavigateTo(new Dashboard());
+            // Retrieves existing Dashboard instance
+            Dashboard dashboard = Application.OpenForms.OfType<Dashboard>().FirstOrDefault();
+
+            if (dashboard != null)
+            {
+                // Opens dashboard
+                dashboard.Show();
+                // Closes previous form
+                currentForm.Close();
+            }
         }
 
         private void btnHardwareAssets_Click(object sender, EventArgs e)
@@ -97,28 +138,14 @@ namespace ScottishGlen_Asset_Tracker
             }
 
             Form currentForm = this.FindForm();
-
-            // Navigates admins to the hardware asset page
-            if (Session.Admin) 
+ 
+            if (currentForm is Hardware_Assets_Forms.HardwareAssets)
             {
-                if (currentForm is Hardware_Assets_Forms.HardwareAssets)
-                {
-                    return; // Already on the HardwareAssets form, do nothing
-                }
-
-                // Navigate to the HardwareAssets form
-                NavigateTo(new Hardware_Assets_Forms.HardwareAssets());
+                return; // Already on the HardwareAssets form, do nothing
             }
-            else
-            {
-                if (currentForm is Hardware_Assets_Forms.HardwareAssets)
-                {
-                    return; // Already on the HardwareAssets form, do nothing
-                }
 
-                // Navigate employees to the their version of the HardwareAssets form
-                NavigateTo(new Hardware_Assets_Forms.HardwareAssets());
-            }
+             // Open HardwareAssets form
+             NavigateTo(new Hardware_Assets_Forms.HardwareAssets());
         }
 
         private void btnSoftwareAssets_Click(object sender, EventArgs e)
@@ -130,26 +157,13 @@ namespace ScottishGlen_Asset_Tracker
 
             Form currentForm = this.FindForm();
 
-            if (Session.Admin)
+            if (currentForm is Software_Assets_Forms.SoftwareAssets)
             {
-                if (currentForm is Software_Assets_Forms.SoftwareAssets)
-                {
-                    return; // Already on the SoftwareAssets form, do nothing
-                }
-
-                // Navigate to the SoftwareAssets form
-                NavigateTo(new Software_Assets_Forms.SoftwareAssets());
+                return; // Already on the SoftwareAssets form, do nothing
             }
-            else
-            {
-                if (currentForm is Software_Assets_Forms.SoftwareAssets)
-                {
-                    return; // Already on the SoftwareAssets form, do nothing
-                }
 
-                // Navigate employees to the their version of the SoftwareAssets form
-                NavigateTo(new Software_Assets_Forms.SoftwareAssets()); 
-            }
+            // Open SoftwareAssets form
+            NavigateTo(new Software_Assets_Forms.SoftwareAssets());
         }
 
         private void btnLinkAssets_Click(object sender, EventArgs e)
@@ -208,8 +222,46 @@ namespace ScottishGlen_Asset_Tracker
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
-            // Closes the application when Logout button is clicked
-            Application.Exit();
+            if (!Session.LoggedIn)
+            {
+                return;
+            }
+
+            // Requests confirmation before logging out
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to log out?", "Confirm Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+
+            if (result != DialogResult.Yes)
+            {
+                return;
+            }
+
+            // Indicates that login for should reopen
+            Program.RequestLogout();
+            // Clears session info
+            Session.ClearSession();
+
+            // Takes a snapshot of all current open forms
+            Form[] openForms = Application.OpenForms.Cast<Form>().ToArray();
+
+            // Closes all forms 
+            foreach (Form form in openForms)
+            {
+                // Except Dashboard
+                if (!(form is Dashboard) && !form.IsDisposed)
+                {
+                    form.Close();
+                }
+            }
+
+            // Closes Dashboard
+            foreach (Form form in openForms)
+            {
+                if (form is Dashboard && !form.IsDisposed)
+                {
+                    form.Close();
+                }
+            }
         }
     }
 }

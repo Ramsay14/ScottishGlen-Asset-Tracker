@@ -169,7 +169,7 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
         // Event handler for the Cancel button click event
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Asset edit cancelled.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            this.DialogResult = DialogResult.Cancel;
             this.Close();
         }
     }

@@ -138,7 +138,7 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Asset addition cancelled.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            this.DialogResult = DialogResult.Cancel;
             this.Close();
         }  
     }

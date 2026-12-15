@@ -217,12 +217,7 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
         // Event handler for the Cancel button click event
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            // Clears the form fields
-            txtPurchaseDate.Text = string.Empty;
-            txtAdditionalNotes.Text = string.Empty;
-            cmbEmployee.SelectedIndex = -1;
-
-            MessageBox.Show("Asset addition cancelled.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            this.DialogResult = DialogResult.Cancel;
             this.Close();
         }
     }
