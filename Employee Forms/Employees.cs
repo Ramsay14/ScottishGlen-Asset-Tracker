@@ -140,6 +140,8 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
                 {
                     LoadEmployees(dgvEmployees.Text);
                 }
+
+                LoadEmployees();
             }
         }
 
@@ -169,6 +171,8 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
                 {
                     LoadEmployees(dgvEmployees.Text);
                 }
+
+                LoadEmployees();
             }
         }
 
@@ -308,6 +312,8 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
                 {
                     LoadEmployees(dgvEmployees.Text);
                 }
+
+                LoadEmployees(); // Refreshes the DataGridView
             }
         }
     }

@@ -169,6 +169,8 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                 {
                     LoadSoftwareAssets(dgvSoftwareAssets.Text);
                 }
+
+                LoadSoftwareAssets();
             }
         }
 
@@ -199,6 +201,8 @@ namespace ScottishGlen_Asset_Tracker.Software_Assets_Forms
                 {
                     LoadSoftwareAssets(dgvSoftwareAssets.Text);
                 }
+
+                LoadSoftwareAssets();
             }
         }
 

@@ -167,6 +167,8 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
                 {
                     LoadHardwareAssets(dgvHardwareAssets.Text);
                 }
+
+                LoadHardwareAssets(); // Refreshes the DataGridView
             }
         }
 
@@ -196,6 +198,8 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
                 {
                     LoadHardwareAssets(dgvHardwareAssets.Text);
                 }
+
+                LoadHardwareAssets(); // Refreshes the DataGridView
             }
         }
 

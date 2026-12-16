@@ -154,7 +154,7 @@ namespace ScottishGlen_Asset_Tracker.Employee_Forms
 
                         if (rowsAffected != 1)
                         {
-                            MessageBox.Show("The employee could not be add.", "Insert Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            MessageBox.Show("The employee could not be added.", "Insert Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             return;
                         }
                     }

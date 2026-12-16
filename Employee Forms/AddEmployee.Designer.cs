@@ -38,9 +38,9 @@
             this.txtLastName = new System.Windows.Forms.TextBox();
             this.txtFirstName = new System.Windows.Forms.TextBox();
             this.lblDepartment = new System.Windows.Forms.Label();
-            this.header1 = new ScottishGlen_Asset_Tracker.Header();
             this.txtDescription = new System.Windows.Forms.TextBox();
             this.lblTitle = new System.Windows.Forms.Label();
+            this.header1 = new ScottishGlen_Asset_Tracker.Header();
             this.SuspendLayout();
             // 
             // btnCancel
@@ -94,7 +94,7 @@
             this.lblLastName.AutoSize = true;
             this.lblLastName.BackColor = System.Drawing.Color.White;
             this.lblLastName.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblLastName.Location = new System.Drawing.Point(279, 461);
+            this.lblLastName.Location = new System.Drawing.Point(280, 381);
             this.lblLastName.Name = "lblLastName";
             this.lblLastName.Size = new System.Drawing.Size(79, 20);
             this.lblLastName.TabIndex = 22;
@@ -105,7 +105,7 @@
             this.lblEmail.AutoSize = true;
             this.lblEmail.BackColor = System.Drawing.Color.White;
             this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblEmail.Location = new System.Drawing.Point(279, 381);
+            this.lblEmail.Location = new System.Drawing.Point(280, 461);
             this.lblEmail.Name = "lblEmail";
             this.lblEmail.Size = new System.Drawing.Size(103, 20);
             this.lblEmail.TabIndex = 23;
@@ -152,17 +152,6 @@
             this.lblDepartment.TabIndex = 28;
             this.lblDepartment.Text = "Department:";
             // 
-            // header1
-            // 
-            this.header1.BackColor = System.Drawing.Color.White;
-            this.header1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.header1.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.header1.ForeColor = System.Drawing.Color.White;
-            this.header1.Location = new System.Drawing.Point(0, 0);
-            this.header1.Name = "header1";
-            this.header1.Size = new System.Drawing.Size(1314, 776);
-            this.header1.TabIndex = 38;
-            // 
             // txtDescription
             // 
             this.txtDescription.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -185,6 +174,17 @@
             this.lblTitle.Size = new System.Drawing.Size(226, 30);
             this.lblTitle.TabIndex = 52;
             this.lblTitle.Text = "Add Employee Record";
+            // 
+            // header1
+            // 
+            this.header1.BackColor = System.Drawing.Color.White;
+            this.header1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.header1.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.header1.ForeColor = System.Drawing.Color.White;
+            this.header1.Location = new System.Drawing.Point(0, 0);
+            this.header1.Name = "header1";
+            this.header1.Size = new System.Drawing.Size(1314, 776);
+            this.header1.TabIndex = 38;
             // 
             // AddEmployee
             // 
