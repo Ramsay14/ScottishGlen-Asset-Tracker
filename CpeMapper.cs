@@ -55,6 +55,12 @@ namespace ScottishGlen_Asset_Tracker
                 {
                     return "cpe:2.3:o:microsoft:windows_11_24h2:*:*:*:*:*:*:*:*";
                 }
+
+                // Windows 11 version 26H2
+                if (OSName.Contains("windows 11") && version.Build == 26300)
+                {
+                    return "cpe:2.3:o:microsoft:windows_11_26h2:*:*:*:*:*:*:*:*";
+                }
             }
 
             // Checks for Ubuntu 24.04

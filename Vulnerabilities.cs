@@ -147,7 +147,7 @@ namespace ScottishGlen_Asset_Tracker
             // Allows long descriptions to wrap
             dgvVulnerabilities.Columns["Description"].DefaultCellStyle.WrapMode = DataGridViewTriState.True;
 
-            dgvVulnerabilities.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            dgvVulnerabilities.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.DisplayedCells;
         }
 
 
@@ -190,7 +190,7 @@ namespace ScottishGlen_Asset_Tracker
             string cpeMatch = CpeMapper.GetCpeMatch(OSName, OSVersion, manufacturer);
 
             // Checks if operating system is supported
-            if(string.IsNullOrWhiteSpace(cpeMatch))
+            if (string.IsNullOrWhiteSpace(cpeMatch))
             {
                 lblStatus.Text = "Status: Operating system not supported.";
                 MessageBox.Show("The operating system or version is not supported by the vulnerability checker.", "Unsupported Software", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -219,13 +219,14 @@ namespace ScottishGlen_Asset_Tracker
                     return;
                 }
 
+                // Displays retrieved vulnerabilities
+                dgvVulnerabilities.DataSource = vulnerabilities;
+
                 // Formats the DataGridView columns
                 FormatVulnerabilityGrid();
 
                 // Displays the result count
-                lblStatus.Text = "Status: " +
-                    vulnerabilities.Count +
-                    " potential HIGH/CRITICAL vulnerabilities found.";
+                lblStatus.Text = "Status: " + vulnerabilities.Count + " potential HIGH/CRITICAL vulnerabilities found.";
 
                 // Handles empty results
                 if (vulnerabilities.Count == 0)
@@ -233,7 +234,7 @@ namespace ScottishGlen_Asset_Tracker
                     MessageBox.Show("No matching HIGH or CRITICAL vulnerabilities were returned by NVD.\n\n" + "This does not guarantee that the software is secure.", "No Matching Vulnerabilities", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
-            catch (HttpRequestException)
+            catch (HttpRequestException ex)
             {
                 if (!IsDisposed && !Disposing && Session.Admin)
                 {
@@ -249,7 +250,7 @@ namespace ScottishGlen_Asset_Tracker
                     MessageBox.Show("The NVD API request timed out. Try again later.", "Request Timed Out", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 if (!IsDisposed && !Disposing && Session.Admin)
                 {

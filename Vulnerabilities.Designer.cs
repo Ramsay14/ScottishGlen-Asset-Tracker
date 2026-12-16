@@ -37,12 +37,14 @@
             this.lblSoftware = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
             this.navMenu1 = new ScottishGlen_Asset_Tracker.NavMenu();
+            this.btnTestCpe = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvVulnerabilities)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.btnTestCpe);
             this.panel1.Controls.Add(this.lblStatus);
             this.panel1.Controls.Add(this.progressBar);
             this.panel1.Controls.Add(this.dgvVulnerabilities);
@@ -167,5 +169,6 @@
         private System.Windows.Forms.Label lblStatus;
         private System.Windows.Forms.ProgressBar progressBar;
         private System.Windows.Forms.DataGridView dgvVulnerabilities;
+        private System.Windows.Forms.Button btnTestCpe;
     }
 }
