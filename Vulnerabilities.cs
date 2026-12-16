@@ -62,9 +62,8 @@ namespace ScottishGlen_Asset_Tracker
 
             try
             {
-                // Connection string to connect to the SQL Server database
-                const string connectionString =
-                    "Data Source=tolmount.abertay.ac.uk;Initial Catalog=mssql2507934;Persist Security Info=True;User ID=mssql2507934;Password=6ehwx7VQMW;Encrypt=False;Connect Timeout=10";
+                // Get database connection string from settings to connect to the SQL Server database
+                string connectionString = Properties.Settings.Default.DBConnectionString;
 
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
@@ -234,7 +233,7 @@ namespace ScottishGlen_Asset_Tracker
                     MessageBox.Show("No matching HIGH or CRITICAL vulnerabilities were returned by NVD.\n\n" + "This does not guarantee that the software is secure.", "No Matching Vulnerabilities", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
-            catch (HttpRequestException ex)
+            catch (HttpRequestException)
             {
                 if (!IsDisposed && !Disposing && Session.Admin)
                 {
@@ -250,7 +249,7 @@ namespace ScottishGlen_Asset_Tracker
                     MessageBox.Show("The NVD API request timed out. Try again later.", "Request Timed Out", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 if (!IsDisposed && !Disposing && Session.Admin)
                 {

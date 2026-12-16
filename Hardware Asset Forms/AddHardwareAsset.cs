@@ -103,8 +103,8 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
 
             try
             {
-                const string connectionString =
-                    "Data Source=tolmount.abertay.ac.uk;Initial Catalog=mssql2507934;Persist Security Info=True;User ID=mssql2507934;Password=6ehwx7VQMW;Encrypt=False;Connect Timeout=10";
+                // Get database connection string from settings to connect to the SQL Server database
+                string connectionString = Properties.Settings.Default.DBConnectionString;
 
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
@@ -169,8 +169,8 @@ namespace ScottishGlen_Asset_Tracker.Hardware_Assets_Forms
 
             try
             {
-                const string connectionString =
-                    "Data Source=tolmount.abertay.ac.uk;Initial Catalog=mssql2507934;Persist Security Info=True;User ID=mssql2507934;Password=6ehwx7VQMW; Encrypt=False;Connect Timeout=10";
+                // Get database connection string from settings to connect to the SQL Server database
+                string connectionString = Properties.Settings.Default.DBConnectionString;
 
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {

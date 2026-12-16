@@ -79,18 +79,22 @@ namespace ScottishGlen_Asset_Tracker
                     throw new UnauthorizedAccessException("Admin permissions are required.");
                 }
 
+                // Constructs the API request url
                 string requestUrl = ApiUrl + "?virtualMatchString=" + Uri.EscapeDataString(cpeMatch) + "&resultsPerPage=" + resultsPerPage + "&startIndex=" + startIndex + "&noRejected";
 
+                // Sends API request
                 using (HttpResponseMessage response = await client.GetAsync(requestUrl))
                 {
                     response.EnsureSuccessStatusCode();
-
+                    // Reads JSON response
                     string json = await response.Content.ReadAsStringAsync();
 
                     JObject data = JObject.Parse(json);
 
+                    // Gets number of matching records
                     totalResults = data["totalResults"].Value<int>();
 
+                    // Gets current page of vulnerabilities 
                     JArray records = data["vulnerabilities"] as JArray;
 
                     if (records == null)
@@ -108,19 +112,21 @@ namespace ScottishGlen_Asset_Tracker
                         break;
                     }
 
+                    // Process each vulnerability
                     foreach (JToken record in records)
                     {
                         VulnerabilitiesInfo vulnerability = ParseVulnerability(record["cve"]);
 
+                        // Only stores high and critical results
                         if (vulnerability != null)
                         {
                             vulnerabilities.Add(vulnerability);
                         }
                     }
-
                     startIndex += records.Count;
                 }
 
+                // Adds delay between API requests
                 if (startIndex < totalResults)
                 {
                     await Task.Delay(6000);
@@ -128,6 +134,7 @@ namespace ScottishGlen_Asset_Tracker
 
             } while (startIndex < totalResults);
 
+            // Removes duplicates and sorts by severity
             return vulnerabilities
                 .GroupBy(v => v.CVEID)
                 .Select(group => group.First())
@@ -136,7 +143,7 @@ namespace ScottishGlen_Asset_Tracker
                 .ToList();
         }
 
-
+        // Converts NVD vulnerability into a VulnerabilityInfo object
         private VulnerabilitiesInfo ParseVulnerability(JToken cve)
         {
             if (cve == null)
@@ -144,6 +151,7 @@ namespace ScottishGlen_Asset_Tracker
                 return null;
             }
 
+            // Get CVE identifier
             string cveID = (string)cve["id"];
 
             if (string.IsNullOrWhiteSpace(cveID))
@@ -151,6 +159,7 @@ namespace ScottishGlen_Asset_Tracker
                 return null;
             }
 
+            // Gets available CVSS metrics
             JToken metrics = cve["metrics"];
 
             if (metrics == null)
@@ -158,8 +167,10 @@ namespace ScottishGlen_Asset_Tracker
                 return null;
             }
 
+            // Prioritise newer CVSS scoring versions
             JToken metric = GetPreferredMetric(metrics["cvssMetricV40"]) ?? GetPreferredMetric(metrics["cvssMetricV31"]) ?? GetPreferredMetric(metrics["cvssMetricV30"]);
 
+            // Skips vulnerabilities without supported CVSS scores
             if (metric == null)
             {
                 return null;
@@ -172,6 +183,7 @@ namespace ScottishGlen_Asset_Tracker
                 return null;
             }
 
+            // Gets CVSS score
             double? score = (double)cvssData["baseScore"];
 
             if (!score.HasValue || score.Value < 7.0 || score.Value > 10.0)
@@ -179,14 +191,17 @@ namespace ScottishGlen_Asset_Tracker
                 return null;
             }
 
+            // Determines severity
             string severity = score.Value >= 9.0 ? "CRITICAL" : "HIGH";
 
+            // Gets vulnerability description
             JArray descriptions = cve["descriptions"] as JArray;
 
             JToken englishDescription = descriptions?.FirstOrDefault(d => (string)d["lang"] == "en");
 
             string description = (string)englishDescription?["value"] ?? "No English decription available.";
 
+            // Creates vulnerability model
             return new VulnerabilitiesInfo
             {
                 CVEID = cveID,
@@ -198,7 +213,7 @@ namespace ScottishGlen_Asset_Tracker
             };
         }
 
-
+        // Selects preferred CVSS assessment
         private JToken GetPreferredMetric(JToken metrics)
         {
             JArray metricList = metrics as JArray;
@@ -208,8 +223,10 @@ namespace ScottishGlen_Asset_Tracker
                 return null;
             }
 
+            // Prefers primary assessment
             JToken primaryMetric = metricList.FirstOrDefault(m => (string)m["type"] == "Primary" && m["cvssData"]?["baseScore"] != null);
 
+            // Uses another assessment if it has too
             return primaryMetric ?? metricList.FirstOrDefault(m => m["cvssData"]?["baseScore"] != null);
         }
     }
