@@ -132,8 +132,8 @@ namespace ScottishGlen_Asset_Tracker
 
             // Stores the data in entered fields on the form
             string email = txtEmail.Text.Trim();
-            string password = txtPassword.Text.Trim();
-            string confirm = txtConfirm.Text.Trim();
+            string password = txtPassword.Text;
+            string confirm = txtConfirm.Text;
 
             // Checks an employee has been selected
             if (cmbEmployee.SelectedIndex == -1)
@@ -232,14 +232,7 @@ namespace ScottishGlen_Asset_Tracker
         // Event handler for Cancel button
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            // Clears the form fields
-            txtEmail.Text = string.Empty;
-            txtPassword.Text = string.Empty;
-            txtConfirm.Text = string.Empty;
-            cmbEmployee.SelectedIndex = -1;
-            cmbRole.SelectedIndex = -1;
-
-            MessageBox.Show("Account creation cancelled.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            this.DialogResult = DialogResult.Cancel;
             this.Close();
         }
     }

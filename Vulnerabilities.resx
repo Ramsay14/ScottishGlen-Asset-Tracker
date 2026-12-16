@@ -117,4 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="txtDescription.Text" xml:space="preserve">
+    <value>Check supported operating systems against the National Vulnerability Database (NVD) to identify potentially applicable HIGH and CRITICAL severity vulnerabilities. Select an asset from the box then click the button below.</value>
+  </data>
 </root>

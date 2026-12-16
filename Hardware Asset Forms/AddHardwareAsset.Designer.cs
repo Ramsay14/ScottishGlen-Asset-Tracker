@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.cmbEmployee = new System.Windows.Forms.ComboBox();
-            this.lblTitle = new System.Windows.Forms.Label();
             this.lblSystemName = new System.Windows.Forms.Label();
             this.lblManufacturer = new System.Windows.Forms.Label();
             this.lblModel = new System.Windows.Forms.Label();
@@ -47,235 +46,272 @@
             this.txtAdditionalNotes = new System.Windows.Forms.TextBox();
             this.btnAdd = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.navMenu1 = new ScottishGlen_Asset_Tracker.NavMenu();
-            this.panel1.SuspendLayout();
+            this.txtDescription = new System.Windows.Forms.TextBox();
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.header1 = new ScottishGlen_Asset_Tracker.Header();
             this.SuspendLayout();
             // 
             // cmbEmployee
             // 
+            this.cmbEmployee.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbEmployee.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.cmbEmployee.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbEmployee.FormattingEnabled = true;
-            this.cmbEmployee.Location = new System.Drawing.Point(303, 235);
+            this.cmbEmployee.Location = new System.Drawing.Point(680, 325);
             this.cmbEmployee.Name = "cmbEmployee";
-            this.cmbEmployee.Size = new System.Drawing.Size(159, 21);
+            this.cmbEmployee.Size = new System.Drawing.Size(300, 25);
             this.cmbEmployee.TabIndex = 0;
-            // 
-            // lblTitle
-            // 
-            this.lblTitle.AutoSize = true;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 14.25F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.Location = new System.Drawing.Point(285, 25);
-            this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(201, 25);
-            this.lblTitle.TabIndex = 1;
-            this.lblTitle.Text = "Add Hardware Assets";
             // 
             // lblSystemName
             // 
             this.lblSystemName.AutoSize = true;
-            this.lblSystemName.Location = new System.Drawing.Point(75, 92);
+            this.lblSystemName.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSystemName.Location = new System.Drawing.Point(276, 301);
             this.lblSystemName.Name = "lblSystemName";
-            this.lblSystemName.Size = new System.Drawing.Size(74, 13);
+            this.lblSystemName.Size = new System.Drawing.Size(100, 20);
             this.lblSystemName.TabIndex = 2;
             this.lblSystemName.Text = "System Name";
             // 
             // lblManufacturer
             // 
             this.lblManufacturer.AutoSize = true;
-            this.lblManufacturer.Location = new System.Drawing.Point(75, 158);
+            this.lblManufacturer.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblManufacturer.Location = new System.Drawing.Point(276, 382);
             this.lblManufacturer.Name = "lblManufacturer";
-            this.lblManufacturer.Size = new System.Drawing.Size(77, 13);
+            this.lblManufacturer.Size = new System.Drawing.Size(97, 20);
             this.lblManufacturer.TabIndex = 3;
             this.lblManufacturer.Text = "Manufacturer";
             // 
             // lblModel
             // 
             this.lblModel.AutoSize = true;
-            this.lblModel.Location = new System.Drawing.Point(75, 219);
+            this.lblModel.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblModel.Location = new System.Drawing.Point(276, 462);
             this.lblModel.Name = "lblModel";
-            this.lblModel.Size = new System.Drawing.Size(40, 13);
+            this.lblModel.Size = new System.Drawing.Size(52, 20);
             this.lblModel.TabIndex = 4;
             this.lblModel.Text = "Model";
             // 
             // lblHardwareType
             // 
             this.lblHardwareType.AutoSize = true;
-            this.lblHardwareType.Location = new System.Drawing.Point(75, 281);
+            this.lblHardwareType.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHardwareType.Location = new System.Drawing.Point(276, 542);
             this.lblHardwareType.Name = "lblHardwareType";
-            this.lblHardwareType.Size = new System.Drawing.Size(82, 13);
+            this.lblHardwareType.Size = new System.Drawing.Size(109, 20);
             this.lblHardwareType.TabIndex = 5;
             this.lblHardwareType.Text = "Hardware Type";
             // 
             // lblIPAddress
             // 
             this.lblIPAddress.AutoSize = true;
-            this.lblIPAddress.Location = new System.Drawing.Point(75, 344);
+            this.lblIPAddress.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblIPAddress.Location = new System.Drawing.Point(276, 622);
             this.lblIPAddress.Name = "lblIPAddress";
-            this.lblIPAddress.Size = new System.Drawing.Size(60, 13);
+            this.lblIPAddress.Size = new System.Drawing.Size(78, 20);
             this.lblIPAddress.TabIndex = 6;
             this.lblIPAddress.Text = "IP Address";
             // 
             // lblPurchaseDate
             // 
             this.lblPurchaseDate.AutoSize = true;
-            this.lblPurchaseDate.Location = new System.Drawing.Point(75, 414);
+            this.lblPurchaseDate.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPurchaseDate.Location = new System.Drawing.Point(676, 382);
             this.lblPurchaseDate.Name = "lblPurchaseDate";
-            this.lblPurchaseDate.Size = new System.Drawing.Size(153, 13);
+            this.lblPurchaseDate.Size = new System.Drawing.Size(209, 20);
             this.lblPurchaseDate.TabIndex = 7;
             this.lblPurchaseDate.Text = "Purchase Date (DD/MM/YYYY)";
             // 
             // lblAdditionalNotes
             // 
             this.lblAdditionalNotes.AutoSize = true;
-            this.lblAdditionalNotes.Location = new System.Drawing.Point(304, 92);
+            this.lblAdditionalNotes.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAdditionalNotes.Location = new System.Drawing.Point(676, 462);
             this.lblAdditionalNotes.Name = "lblAdditionalNotes";
-            this.lblAdditionalNotes.Size = new System.Drawing.Size(94, 13);
+            this.lblAdditionalNotes.Size = new System.Drawing.Size(122, 20);
             this.lblAdditionalNotes.TabIndex = 8;
             this.lblAdditionalNotes.Text = "Additional Notes";
             // 
             // lblEmployee
             // 
             this.lblEmployee.AutoSize = true;
-            this.lblEmployee.Location = new System.Drawing.Point(304, 219);
+            this.lblEmployee.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblEmployee.Location = new System.Drawing.Point(676, 301);
             this.lblEmployee.Name = "lblEmployee";
-            this.lblEmployee.Size = new System.Drawing.Size(92, 13);
+            this.lblEmployee.Size = new System.Drawing.Size(122, 20);
             this.lblEmployee.TabIndex = 9;
             this.lblEmployee.Text = "Select Employee:";
             // 
             // txtSystemName
             // 
-            this.txtSystemName.Location = new System.Drawing.Point(75, 108);
+            this.txtSystemName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtSystemName.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSystemName.Location = new System.Drawing.Point(280, 325);
             this.txtSystemName.Name = "txtSystemName";
             this.txtSystemName.ReadOnly = true;
-            this.txtSystemName.Size = new System.Drawing.Size(159, 22);
+            this.txtSystemName.Size = new System.Drawing.Size(300, 25);
             this.txtSystemName.TabIndex = 10;
             // 
             // txtManufacturer
             // 
-            this.txtManufacturer.Location = new System.Drawing.Point(75, 174);
+            this.txtManufacturer.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtManufacturer.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtManufacturer.Location = new System.Drawing.Point(280, 405);
             this.txtManufacturer.Name = "txtManufacturer";
             this.txtManufacturer.ReadOnly = true;
-            this.txtManufacturer.Size = new System.Drawing.Size(159, 22);
+            this.txtManufacturer.Size = new System.Drawing.Size(300, 25);
             this.txtManufacturer.TabIndex = 11;
             // 
             // txtModel
             // 
-            this.txtModel.Location = new System.Drawing.Point(75, 235);
+            this.txtModel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtModel.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtModel.Location = new System.Drawing.Point(280, 485);
             this.txtModel.Name = "txtModel";
             this.txtModel.ReadOnly = true;
-            this.txtModel.Size = new System.Drawing.Size(159, 22);
+            this.txtModel.Size = new System.Drawing.Size(300, 25);
             this.txtModel.TabIndex = 12;
             // 
             // txtHardwareType
             // 
-            this.txtHardwareType.Location = new System.Drawing.Point(75, 299);
+            this.txtHardwareType.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtHardwareType.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtHardwareType.Location = new System.Drawing.Point(280, 565);
             this.txtHardwareType.Name = "txtHardwareType";
             this.txtHardwareType.ReadOnly = true;
-            this.txtHardwareType.Size = new System.Drawing.Size(159, 22);
+            this.txtHardwareType.Size = new System.Drawing.Size(300, 25);
             this.txtHardwareType.TabIndex = 13;
             // 
             // txtIPAddress
             // 
-            this.txtIPAddress.Location = new System.Drawing.Point(75, 360);
+            this.txtIPAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtIPAddress.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtIPAddress.Location = new System.Drawing.Point(280, 645);
             this.txtIPAddress.Name = "txtIPAddress";
             this.txtIPAddress.ReadOnly = true;
-            this.txtIPAddress.Size = new System.Drawing.Size(159, 22);
+            this.txtIPAddress.Size = new System.Drawing.Size(300, 25);
             this.txtIPAddress.TabIndex = 14;
             // 
             // txtPurchaseDate
             // 
-            this.txtPurchaseDate.Location = new System.Drawing.Point(75, 430);
+            this.txtPurchaseDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPurchaseDate.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPurchaseDate.Location = new System.Drawing.Point(680, 405);
             this.txtPurchaseDate.Name = "txtPurchaseDate";
-            this.txtPurchaseDate.Size = new System.Drawing.Size(159, 22);
+            this.txtPurchaseDate.Size = new System.Drawing.Size(300, 25);
             this.txtPurchaseDate.TabIndex = 15;
             // 
             // txtAdditionalNotes
             // 
-            this.txtAdditionalNotes.Location = new System.Drawing.Point(303, 108);
+            this.txtAdditionalNotes.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtAdditionalNotes.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtAdditionalNotes.Location = new System.Drawing.Point(680, 485);
             this.txtAdditionalNotes.Multiline = true;
             this.txtAdditionalNotes.Name = "txtAdditionalNotes";
-            this.txtAdditionalNotes.Size = new System.Drawing.Size(159, 86);
+            this.txtAdditionalNotes.Size = new System.Drawing.Size(300, 105);
             this.txtAdditionalNotes.TabIndex = 16;
             // 
             // btnAdd
             // 
-            this.btnAdd.Location = new System.Drawing.Point(303, 296);
+            this.btnAdd.BackColor = System.Drawing.Color.DarkSlateBlue;
+            this.btnAdd.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
+            this.btnAdd.ForeColor = System.Drawing.Color.White;
+            this.btnAdd.Location = new System.Drawing.Point(680, 633);
             this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(75, 23);
+            this.btnAdd.Size = new System.Drawing.Size(100, 45);
             this.btnAdd.TabIndex = 17;
             this.btnAdd.Text = "Add Asset";
-            this.btnAdd.UseVisualStyleBackColor = true;
+            this.btnAdd.UseVisualStyleBackColor = false;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // btnCancel
             // 
-            this.btnCancel.Location = new System.Drawing.Point(387, 296);
+            this.btnCancel.BackColor = System.Drawing.Color.DarkSlateBlue;
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
+            this.btnCancel.ForeColor = System.Drawing.Color.White;
+            this.btnCancel.Location = new System.Drawing.Point(880, 633);
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(75, 23);
+            this.btnCancel.Size = new System.Drawing.Size(100, 45);
             this.btnCancel.TabIndex = 18;
             this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.UseVisualStyleBackColor = false;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
-            // panel1
+            // txtDescription
             // 
-            this.panel1.Controls.Add(this.txtAdditionalNotes);
-            this.panel1.Controls.Add(this.btnCancel);
-            this.panel1.Controls.Add(this.cmbEmployee);
-            this.panel1.Controls.Add(this.btnAdd);
-            this.panel1.Controls.Add(this.lblTitle);
-            this.panel1.Controls.Add(this.lblSystemName);
-            this.panel1.Controls.Add(this.txtPurchaseDate);
-            this.panel1.Controls.Add(this.lblManufacturer);
-            this.panel1.Controls.Add(this.txtIPAddress);
-            this.panel1.Controls.Add(this.lblModel);
-            this.panel1.Controls.Add(this.txtHardwareType);
-            this.panel1.Controls.Add(this.lblHardwareType);
-            this.panel1.Controls.Add(this.txtModel);
-            this.panel1.Controls.Add(this.lblIPAddress);
-            this.panel1.Controls.Add(this.txtManufacturer);
-            this.panel1.Controls.Add(this.lblPurchaseDate);
-            this.panel1.Controls.Add(this.txtSystemName);
-            this.panel1.Controls.Add(this.lblAdditionalNotes);
-            this.panel1.Controls.Add(this.lblEmployee);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel1.Location = new System.Drawing.Point(200, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(884, 646);
-            this.panel1.TabIndex = 20;
+            this.txtDescription.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtDescription.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtDescription.Location = new System.Drawing.Point(280, 196);
+            this.txtDescription.Multiline = true;
+            this.txtDescription.Name = "txtDescription";
+            this.txtDescription.Size = new System.Drawing.Size(738, 82);
+            this.txtDescription.TabIndex = 31;
+            this.txtDescription.Text = "Register a new hardware asset by reviewing the automatically detected system info" +
+    "rmation, completing the required details and assigning the asset to an employee." +
+    "";
             // 
-            // navMenu1
+            // lblTitle
             // 
-            this.navMenu1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.navMenu1.ForeColor = System.Drawing.Color.SlateBlue;
-            this.navMenu1.Location = new System.Drawing.Point(0, 0);
-            this.navMenu1.Name = "navMenu1";
-            this.navMenu1.Size = new System.Drawing.Size(200, 646);
-            this.navMenu1.TabIndex = 19;
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.Location = new System.Drawing.Point(278, 150);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(209, 30);
+            this.lblTitle.TabIndex = 30;
+            this.lblTitle.Text = "Add Hardware Asset";
             // 
-            // AddHardwareAssets
+            // header1
+            // 
+            this.header1.BackColor = System.Drawing.Color.White;
+            this.header1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.header1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.header1.ForeColor = System.Drawing.Color.White;
+            this.header1.Location = new System.Drawing.Point(0, 0);
+            this.header1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.header1.Name = "header1";
+            this.header1.Size = new System.Drawing.Size(1314, 776);
+            this.header1.TabIndex = 19;
+            // 
+            // AddHardwareAsset
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1084, 646);
-            this.Controls.Add(this.panel1);
-            this.Controls.Add(this.navMenu1);
+            this.ClientSize = new System.Drawing.Size(1314, 776);
+            this.Controls.Add(this.txtDescription);
+            this.Controls.Add(this.lblTitle);
+            this.Controls.Add(this.txtAdditionalNotes);
+            this.Controls.Add(this.btnCancel);
+            this.Controls.Add(this.cmbEmployee);
+            this.Controls.Add(this.lblEmployee);
+            this.Controls.Add(this.btnAdd);
+            this.Controls.Add(this.lblAdditionalNotes);
+            this.Controls.Add(this.txtSystemName);
+            this.Controls.Add(this.lblSystemName);
+            this.Controls.Add(this.lblPurchaseDate);
+            this.Controls.Add(this.txtPurchaseDate);
+            this.Controls.Add(this.txtManufacturer);
+            this.Controls.Add(this.lblManufacturer);
+            this.Controls.Add(this.lblIPAddress);
+            this.Controls.Add(this.txtIPAddress);
+            this.Controls.Add(this.txtModel);
+            this.Controls.Add(this.lblModel);
+            this.Controls.Add(this.lblHardwareType);
+            this.Controls.Add(this.txtHardwareType);
+            this.Controls.Add(this.header1);
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Name = "AddHardwareAssets";
+            this.Name = "AddHardwareAsset";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Hardware Assets";
             this.Load += new System.EventHandler(this.AddAsset_Load);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
         #endregion
 
         private System.Windows.Forms.ComboBox cmbEmployee;
-        private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Label lblSystemName;
         private System.Windows.Forms.Label lblManufacturer;
         private System.Windows.Forms.Label lblModel;
@@ -293,8 +329,9 @@
         private System.Windows.Forms.TextBox txtAdditionalNotes;
         private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.Panel panel1;
-        private NavMenu navMenu1;
+        private Header header1;
+        private System.Windows.Forms.TextBox txtDescription;
+        private System.Windows.Forms.Label lblTitle;
     }
 }
 

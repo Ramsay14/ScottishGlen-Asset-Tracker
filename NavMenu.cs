@@ -18,11 +18,36 @@ namespace ScottishGlen_Asset_Tracker
             this.Load += NavMenuLoad; // Applies permissions when loaded
         }
 
+        // Checks whether the control or a parent control is being displayed inside the Visual Studio designer
+        private bool IsInDesignMode()
+        {
+            if (LicenseManager.UsageMode ==
+                LicenseUsageMode.Designtime)
+            {
+                return true;
+            }
+
+            Control control = this;
+
+            while (control != null)
+            {
+                if (control.Site != null &&
+                    control.Site.DesignMode)
+                {
+                    return true;
+                }
+
+                control = control.Parent;
+            }
+
+            return false;
+        }
+
         //
         private void NavMenuLoad(object sender, EventArgs e)
         {
             // Stops permissions from affecting the designer
-            if (this.DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime)
+            if (IsInDesignMode())
             {
                 return;
             }

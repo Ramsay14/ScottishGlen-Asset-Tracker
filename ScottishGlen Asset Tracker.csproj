@@ -109,6 +109,12 @@
     <Compile Include="Hardware Asset Forms\HardwareAssets.Designer.cs">
       <DependentUpon>HardwareAssets.cs</DependentUpon>
     </Compile>
+    <Compile Include="Header.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Header.Designer.cs">
+      <DependentUpon>Header.cs</DependentUpon>
+    </Compile>
     <Compile Include="LinkAssets.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -180,6 +186,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Hardware Asset Forms\HardwareAssets.resx">
       <DependentUpon>HardwareAssets.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Header.resx">
+      <DependentUpon>Header.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LinkAssets.resx">
       <DependentUpon>LinkAssets.cs</DependentUpon>
